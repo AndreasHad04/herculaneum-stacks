@@ -22,18 +22,34 @@
   const turns = Object.entries(P.turns).map(([t, v]) => ({ t: +t, ...v, W: v.w * 16 / P.shrink, H: v.h * 16 / P.shrink })).sort((a, b) => b.t - a.t)
   const byNumber = Object.fromEntries(turns.map(v => [v.t, v]))
 
+  const F = S.fine ? await fetch(S.fine + 'fine.json').then(r => r.ok ? r.json() : null).catch(() => null) : null
   const dzi = name => ({ Image: { xmlns: 'http://schemas.microsoft.com/deepzoom/2008', Url: AT + name + '_files/', Format: 'jpg', Overlap: '0', TileSize: String(P.tile), Size: { Width: String(P.width), Height: String(P.height) } } })
+  function paper() {                                   // the papyrus with two finer levels on top, down to one pixel for every voxel of the scan
+    const has = {}
+    for (const [l, v] of Object.entries(F.levels)) has[l] = { ...v, bits: Uint8Array.from(atob(v.have), c => c.charCodeAt(0)) }
+    const last = l => Math.pow(2, F.top - l)
+    return {
+      width: F.width, height: F.height, tileSize: F.tile, tileOverlap: 0, minLevel: 0, maxLevel: F.top,
+      getTileUrl: (l, x, y) => has[l] ? `${S.fine}${l}/${x}_${y}.webp` : `${AT}scan_files/${l}/${x}_${y}.jpg`,
+      tileExists: (l, x, y) => {
+        if (l < 0 || l > F.top || x < 0 || y < 0 || x * F.tile >= Math.ceil(F.width / last(l)) || y * F.tile >= Math.ceil(F.height / last(l))) return false
+        const h = has[l], i = h && y * h.cols + x
+        return !h || (h.bits[i >> 3] >> (7 - (i & 7)) & 1) === 1
+      }
+    }
+  }
   const viewer = OpenSeadragon({
     id: 'view', drawer: 'canvas', showNavigationControl: false, showNavigator: true, navigatorId: 'strip',
-    maxZoomPixelRatio: 4, minZoomImageRatio: 0.9, visibilityRatio: 0.3, animationTime: 0.6, imageLoaderLimit: 12, maxImageCacheCount: 900,
+    maxZoomPixelRatio: F ? 3 : 4, minZoomImageRatio: 0.9, visibilityRatio: 0.3, animationTime: 0.6, imageLoaderLimit: 12, maxImageCacheCount: 900,
     gestureSettingsMouse: { clickToZoom: false, dblClickToZoom: true }, gestureSettingsTouch: { clickToZoom: false, dblClickToZoom: true }
   })
   const add = o => new Promise((ok, no) => viewer.addTiledImage({ ...o, success: e => ok(e.item), error: no }))
-  const scan = await add({ tileSource: dzi('scan') })
+  const scan = await add({ tileSource: F ? paper() : dzi('scan') })
   const ink = await add({ tileSource: dzi('ink'), compositeOperation: 'multiply', opacity: 0.85 })
 
-  const toView = (x, y) => scan.imageToViewportCoordinates(x, y)
-  const toImage = p => scan.viewportToImageCoordinates(p)
+  const strip = ink                                    // places are counted in pixels of the ink map, four voxels each
+  const toView = (x, y) => strip.imageToViewportCoordinates(x, y)
+  const toImage = p => strip.viewportToImageCoordinates(p)
 
   for (const v of turns) {
     const e = document.createElement('div')
@@ -42,9 +58,9 @@
     v.label = e
     viewer.addOverlay({ element: e, location: toView(v.x + 6, v.y), placement: OpenSeadragon.Placement.BOTTOM_LEFT, checkResize: false })
   }
-  const steps = [[0.1, '1 mm'], [0.2, '2 mm'], [0.5, '5 mm'], [1, '1 cm'], [2, '2 cm'], [5, '5 cm'], [10, '10 cm'], [20, '20 cm'], [50, '50 cm'], [100, '1 m']]
+  const steps = [[0.02, '0.2 mm'], [0.05, '0.5 mm'], [0.1, '1 mm'], [0.2, '2 mm'], [0.5, '5 mm'], [1, '1 cm'], [2, '2 cm'], [5, '5 cm'], [10, '10 cm'], [20, '20 cm'], [50, '50 cm'], [100, '1 m']]
   const labels = () => {
-    const k = scan.viewportToImageZoom(viewer.viewport.getZoom(true))    // screen pixels a picture pixel
+    const k = strip.viewportToImageZoom(viewer.viewport.getZoom(true))    // screen pixels a picture pixel
     for (const v of turns) v.label.style.visibility = v.W * k > 30 || (v.t % 10 === 0 && v.W * k > 2.6) ? 'visible' : 'hidden'
     const cm = k * 1e4 / P.um, [n, name] = steps.filter(s => s[0] * cm <= 170).pop() || steps[0]
     $('ruler').firstElementChild.style.width = n * cm + 'px'
@@ -134,7 +150,7 @@
   const toTurn = t => {
     const v = byNumber[t]
     if (!v) return note(`There are layers 1 to ${turns[0].t}`)
-    viewer.viewport.fitBounds(scan.imageToViewportRectangle(v.x - 40, v.y - 260, v.W + 80, v.H + 330))
+    viewer.viewport.fitBounds(strip.imageToViewportRectangle(v.x - 40, v.y - 260, v.W + 80, v.H + 330))
   }
   async function toPoint(z, y, x, zoom, turn) {        // nearest kept node of all turns
     note('Looking for that place')
@@ -159,7 +175,7 @@
         if (d < best.d) Object.assign(f, { p: q, x: x0 + b * pxNode / 8, y: y0 + a * pxNode / 8 }), best.d = d
       }
     }
-    viewer.viewport.zoomTo(zoom || scan.imageToViewportZoom(1), null, true)
+    viewer.viewport.zoomTo(zoom || strip.imageToViewportZoom(1), null, true)
     viewer.viewport.panTo(toView(f.x, f.y), true)
     show(f)
     const mm = Math.sqrt(best.d) * P.um / P.shrink / 1000
@@ -192,18 +208,20 @@
     }
     covers[dir].forEach(b => b && b.setOpacity($(box).checked ? 1 : 0))
   }
-  fetch(AT + 'doubt.json').then(r => r.ok ? r.json() : null).catch(() => null).then(C => {
-    if (!C) return
-    $('doubt').parentElement.hidden = false
-    $('doubt').addEventListener('change', () => cover('doubt', AT + 'doubt', C))
-  })
+  for (const box of ['doubt', 'clean']) {
+    fetch(`${AT}${box}.json`).then(r => r.ok ? r.json() : null).catch(() => null).then(C => {
+      if (!C) return
+      $(box).parentElement.hidden = false
+      $(box).addEventListener('change', () => cover(box, AT + box, C))
+    })
+  }
 
   const walk = by => {
     const c = toImage(viewer.viewport.getCenter()).x
     const near = turns.reduce((a, b) => Math.abs(b.x + b.W / 2 - c) < Math.abs(a.x + a.W / 2 - c) ? b : a)
     const next = byNumber[near.t + by]
     if (!next) return note(by > 0 ? 'This is the last layer' : 'This is the first layer')
-    const c0 = viewer.viewport.getCenter(), one = scan.imageToViewportCoordinates(P.cell, 0).x - scan.imageToViewportCoordinates(0, 0).x
+    const c0 = viewer.viewport.getCenter(), one = strip.imageToViewportCoordinates(P.cell, 0).x - strip.imageToViewportCoordinates(0, 0).x
     viewer.viewport.panTo(new OpenSeadragon.Point(c0.x + by * one, c0.y))   // same spot, next layer
     note(`Layer ${next.t}`)
   }
@@ -231,7 +249,7 @@
     v.goHome(true)
     setTimeout(() => {
       s.forEach(q => { q.animationTime = 3.2 })
-      v.fitBounds(scan.imageToViewportRectangle(w[0], w[1], w[2], w[3]))
+      v.fitBounds(strip.imageToViewportRectangle(w[0], w[1], w[2], w[3]))
       setTimeout(() => s.forEach(q => { q.animationTime = 0.6 }), 3300)
     }, 1300)
   }
