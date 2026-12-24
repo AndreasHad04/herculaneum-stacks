@@ -7,7 +7,10 @@ voxels of the public volume. Sheets whose meta.json names the earlier export of 
 
   reached      share of the papyrus that has a sheet within 0.075 mm
   on papyrus   share of the sheet lines that lie on papyrus (papyrus within 2 voxels)
-  twice        share of the sheet lines with another sheet of the same set closer than 0.05 mm
+  close        share of the sheet lines with another sheet of the same set closer than 0.05 mm. That is one sheet drawn twice
+               or two sheets pressed together, the distance alone cannot tell which
+
+A sheet that skips to its neighbour half way does not show in these numbers, the page has the skips.
 
 The planes lie in compare/planes as PNG files, cut out of the public volume (planes.json holds the volume, the height of
 every plane, the corner of the cut and the grey level that counts as papyrus). The files with _block in their name say where
@@ -108,7 +111,7 @@ def one_plane(sheets, z, im, info, block=None):
                 here.append((name, lines, w))
     count = sum(w.astype(np.int16) for _, _, w in here) if here else np.zeros(im.shape, np.int16)
     dist = cv2.distanceTransform((count == 0).astype(np.uint8), cv2.DIST_L2, 5) if here else np.full(im.shape, 1e9, np.float32)
-    n = dict(papyrus=int(pap.sum()), reached=int(((dist <= near) & (pap > 0)).sum()), line=0, on=0, twice=0)
+    n = dict(papyrus=int(pap.sum()), reached=int(((dist <= near) & (pap > 0)).sum()), line=0, on=0, close=0)
     parts = []
     for name, lines, w in here:
         off = w & (to_pap > 2)
@@ -116,13 +119,13 @@ def one_plane(sheets, z, im, info, block=None):
         double = w & (cv2.distanceTransform((~rest).astype(np.uint8), cv2.DIST_L2, 5) < close) if rest.any() else np.zeros_like(w)
         n['line'] += int(w.sum())
         n['on'] += int(w.sum() - off.sum())
-        n['twice'] += int(double.sum())
+        n['close'] += int(double.sum())
         parts.append((name, lines, off, double))
     return n, parts
 
 
 def shares(n):
-    return dict(reached=n['reached'] / max(n['papyrus'], 1), on_papyrus=n['on'] / max(n['line'], 1), twice=n['twice'] / max(n['line'], 1))
+    return dict(reached=n['reached'] / max(n['papyrus'], 1), on_papyrus=n['on'] / max(n['line'], 1), close=n['close'] / max(n['line'], 1))
 
 
 def measure(sheets, planes, info):
@@ -203,7 +206,7 @@ if __name__ == '__main__':
         r['judges'] = {n: judge(sheets, p, a.least, info['voxel_um']) for n, p in judges.items()}
         res[name] = r
     rows = [('sheets', lambda r: f'{r["sheets"]}'), ('surface', lambda r: f'{r["cm2"]:.0f} cm2'), ('papyrus reached', lambda r: f'{100 * r["reached"]:.1f} percent'),
-            ('surface on papyrus', lambda r: f'{100 * r["on_papyrus"]:.1f} percent'), ('same sheet twice', lambda r: f'{100 * r["twice"]:.1f} percent')]
+            ('surface on papyrus', lambda r: f'{100 * r["on_papyrus"]:.1f} percent'), ('closer than 0.05 mm', lambda r: f'{100 * r["close"]:.1f} percent')]
     for n in judges:
         rows.append((f'{n}: on a sheet, of that on one', lambda r, n=n: f'{100 * r["judges"][n]["on_a_sheet"]:.0f}, {100 * r["judges"][n]["of_these_on_one"]:.0f} percent'))
     print(f'\n| {a.block} | ' + ' | '.join(res) + ' |\n|---|' + '---|' * len(res))

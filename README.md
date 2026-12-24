@@ -41,18 +41,20 @@ Qual and Forrest have traced PHerc. 1756p too. **[Slide one tracing over the oth
 
 [![One plane of the scan with the sheets of sandwich-v5 on the left and the layers of this repository on the right, faults in colour](figures/compare_1756p.jpg)](https://andreashad04.github.io/herculaneum-stacks/compare/)
 
-*One plane of PHerc. 1756p, z = 3,656, with the numbers of this plane. Left of the line Qual's sheets, right of it the layers of this repository. Blue is papyrus that no sheet reaches, red is a sheet drawn twice, yellow a sheet that lies beside the papyrus.*
+*One plane of PHerc. 1756p, z = 2,776, the one closest to the average of all 24, with the numbers of this plane. Left of the line Qual's sheets, right of it the layers of this repository. Blue is papyrus that no sheet reaches, red is a skip, where a line jumps to another sheet, yellow a sheet that lies beside the papyrus.*
 
 | PHerc. 1756p, 24 planes of the scan | this repository | [Qual, sandwich-v5](https://dl.ash2txt.org/community-uploads/qual/PHerc1756p/sandwich-v5/) | [Forrest, max-sheets](https://dl.ash2txt.org/community-uploads/forrest/volcomp/PHerc1756p/segments/max-sheets-20261223/) | here, version 1.0 |
 |---|---|---|---|---|
 | papyrus that has a sheet within 0.075 mm, percent | **94.2** | 91.5 | 83.6 | 86.4 |
 | sheet that lies on papyrus, percent | **94.7** | 88.0 | 92.1 | 89.9 |
-| sheet drawn twice, percent | **0.2** | 16.0 | 0.9 | 2.5 |
+| skips, cm of line per cm2 where a sheet jumps to another one | 0.75 | 1.39 | **0.33** | 0.79 |
 | Qual's sheets that stay on one sheet of the set, percent | 79 |  | 75 | 81 |
 | Forrest's sheets that stay on one sheet of the set, percent | 90 | 86 |  | 89 |
 | surface, cm2 | 334 | 386 | 289 | 301 |
 
-These layers leave 5.8 percent of the papyrus without a surface, Qual's sheets 8.5 and Forrest's 16.4. The two rows with somebody else's sheets are the weak spot of all three: a layer that slips onto its neighbour half way counts as a miss there, and that still happens in every tracing. Version 1.1 reaches more and draws far less twice than version 1.0, but it slips as often: 81 percent then and 79 now with Qual's sheets, 89 and 90 with Forrest's.
+These layers leave 5.8 percent of the papyrus without a surface, Qual's sheets 8.5 and Forrest's 16.4. **Skips are the weak spot here.** Forrest's sheets have by far the fewest on this block. On cass94snumero it is 1.26 cm per cm2 here against 0.37 for Qual and 0.43 for Forrest, on PHerc. 1585p 0.94 here against 0.50 for Forrest. Version 1.1 reaches much more papyrus than version 1.0, but it skips nearly as often. That is what the next version is for.
+
+How skips are counted: two places of a sheet 0.4 mm apart are looked up in the public winding surface model v3, in the three crops where both lie deepest. If the model puts them on different sheets, the tracing has skipped between them. The layers here are built from the same model, so the test may be a little kind to them. The [comparison page](https://andreashad04.github.io/herculaneum-stacks/compare/) marks the skips in red and has [lists with the place of every one](https://andreashad04.github.io/herculaneum-stacks/compare/#skips) for all three tracings.
 
 The test is one small script with its planes of the scan. Run it on your own sheets, `python compare/compare.py PHerc1756p mine=path/to/my_sheets`, and send me a link: your set goes on the page with its numbers as they are. The sheets of Qual and Forrest can be checked straight from their public folders, the script carries them over from the earlier export of the scan they were traced on.
 
@@ -109,7 +111,8 @@ The code follows under MIT in January.
 - **The fold of PHerc. 1756p** (planes 2,250 to 2,600, y 3,050 to 3,500, x 1,800 to 2,700). The count leaves whole sheets out there. Some of them are kept as extra pieces. The worst plane
   of the test lies there, z = 2,424: 89 percent of its papyrus has a layer.
 - **Ink** is what a model sees. It is not a reading, it also marks some fibres and cracks.
-- **Numbers.** 193 layers, 3,037 cm2. 91 percent of the surface lies on papyrus, 2.3 percent repeats a sheet that another layer already has.
+- **Skips.** A layer jumps to another sheet along 0.75 cm of line per cm2 on PHerc. 1756p, 0.94 on PHerc. 1585p and 1.26 on cass94snumero. The clean parts of PHerc. 1756p have 0.03.
+- **Numbers.** 193 layers, 3,037 cm2. 91 percent of the surface lies on papyrus.
 
 Found a jump? Open an issue with the place, the next version mends it.
 
