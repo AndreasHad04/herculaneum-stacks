@@ -92,7 +92,7 @@ The method is the one of [PHerc. 139](https://github.com/AndreasHad04/pherc139-u
    possible. Places stretched more than 1.5 times are cut out, and so is everything that runs through air. The sample holder is as bright as papyrus but has no fibres, so smooth surface near it is left out too.
    In PHerc. 1756p every node then moves along the normal into the middle of its papyrus, and the rims grow on as far as the papyrus does. Where a sheet has split in two, or papyrus without a number lies
    between two layers, that surface is kept as an extra piece on the same grid as the layer below it.
-4. **Ink.** The open ink model Studio (the winning model of PHerc. 211, MIT) reads the written face of every layer. It never saw these scans.
+4. **Ink.** The open ink model Studio (the winning model of PHerc. 211, code MIT, weights CC BY-NC 4.0) reads the written face of every layer. It never saw these scans.
 
 The code follows under MIT in January.
 
