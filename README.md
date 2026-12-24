@@ -3,25 +3,27 @@
 In December 2026 the Vesuvius Challenge published scans of seven pieces of carbonised papyrus that were new to its data. They look like flat blocks, 5 to
 9 mm thick. This repository takes them apart on the computer: every layer gets a number, is laid flat and searched for ink.
 
-The first one, **PHerc. 1756p**, is 46 layers thick, and about half of them carry rows of clear letters. Two more are being read now: **cass94snumero**, whose upper and lower
-half carry their writing on opposite sides, and **PHerc. 1585p**, the thickest of the three.
+**cass94snumero** is 69 layers thick. Ten of its upper 44 layers carry several rows of clear letters, thirteen more carry single words. The upper and the lower part have their writing on
+opposite sides, both facing away from the middle of the block. **PHerc. 1756p** has 46 thin layers, about half of them with rows of clear letters.
 
 **This is a first pass, not finished.** Papyrus is missing where layers are torn or pressed into one, and in places a layer jumps onto its neighbour. Look at the
 spot in the scan before you build on it. [How far to trust it](#how-far-to-trust-it) has the numbers.
 
 **[Flip through the layers in your browser](https://andreashad04.github.io/herculaneum-stacks/)** (nothing to install, works on a phone)
 
-[![Three layers of PHerc. 1756p laid flat, with rows of Greek letters](figures/layers_19_20_40.jpg)](https://andreashad04.github.io/herculaneum-stacks/)
+[![Four layers of cass94snumero laid flat, with rows of Greek letters](figures/cass94_layers.jpg)](https://andreashad04.github.io/herculaneum-stacks/)
 
-*Layers 19, 20 and 40 of PHerc. 1756p. Grey is the papyrus as the scan shows it, black is what the ink model sees. Nothing is retouched.*
+*Layers 8, 11, 23 and 39 of the upper part of cass94snumero. Grey is the papyrus as the scan shows it, black is what the ink model sees. Nothing is retouched. The round holes are pinholes.*
 
 | piece | layers | area | size | what is on it |
 |---|---|---|---|---|
+| [cass94snumero, upper part](https://andreashad04.github.io/herculaneum-stacks/?s=cass94snumero_upper) | 44 | 826 cm2 | 8.6 cm tall, up to 3.6 cm wide | several rows of clear letters on 10 layers, single words on 13 more |
+| [cass94snumero, lower part](https://andreashad04.github.io/herculaneum-stacks/?s=cass94snumero_lower) | 25 | 349 cm2 | 8.4 cm tall, up to 3.4 cm wide | rows of letters on layers 7 to 11, clearest on 8 and 11 |
 | [PHerc. 1756p](https://andreashad04.github.io/herculaneum-stacks/?s=PHerc1756p) | 46 | 308 cm2 | 3.7 cm tall, up to 3.6 cm wide | rows of clear letters on about half of the layers |
 
-![One plane of the scan of PHerc. 1756p, plain and with the 46 layers drawn in](figures/section_1756p.jpg)
+![One plane of the scan of cass94snumero, plain and with the 69 layers drawn in](figures/section_cass94.jpg)
 
-*One plane of the scan of PHerc. 1756p (z = 2,600). Above as it is, below with every layer drawn in, neighbours in different colours.*
+*One plane of the scan of cass94snumero (z = 5,600). Above as it is, below with every layer drawn in, neighbours in different colours.*
 
 ## What you can do with it
 
@@ -31,8 +33,8 @@ spot in the scan before you build on it. [How far to trust it](#how-far-to-trust
 - **Open a layer in VC3D**, or in any tool that takes a published segment. Every folder in `SAMPLE/layers/` is a plain tifxyz on the public volume, in
   full resolution coordinates.
 - **Run your own ink model** on surfaces that are already flat, or train on them.
-- **Check a trace.** `python locate.py PHerc1756p my_segment` lists the layers a segment lies on, so you see if it changes sheet on the way.
-  `python locate.py PHerc1756p 2516 3223 2501` does the same for one point (z y x).
+- **Check a trace.** `python locate.py cass94snumero_upper my_segment` lists the layers a segment lies on, so you see if it changes sheet on the way.
+  `python locate.py cass94snumero_upper 5600 2700 2800` does the same for one point (z y x).
 
 ## How it works
 
@@ -55,14 +57,17 @@ The code follows under MIT in January.
 
 ## How far to trust it
 
-- **Against sheets traced by somebody else.** Forrest has published two sets of sheets for this block. None of them went into the count. Of the surface of his pieces
-  (2 cm2 and more) that lies on our layers, 89 percent stays on one layer in the first set and 79 percent in the second. The settings of the count were chosen
-  on this block with his pieces as the judge, so take these two numbers as the best case.
-- **Against the scan alone.** From points on the layers we followed the papyrus through the scan for 0.4 mm, without looking at any layer. Of the 37,655 walks on clear papyrus 92 percent
-  end on the layer they started from, 4 percent end on another strand or sheet.
-- **Coverage.** 83 percent of the papyrus in the block has a layer within 0.07 mm.
+- **Against sheets traced by somebody else.** Forrest has published sheets for these blocks. None of them went into the count. Of the surface of his pieces (2 cm2 and more) that lies on our
+  layers, this much stays on one layer: PHerc. 1756p 89 and 79 percent (two sets), cass94snumero 81 percent in both parts. The settings of the count
+  were chosen on PHerc. 1756p with his pieces as the judge, so take its numbers as the best case. The other block was never used for that.
+- **Against the scan alone.** From points on the layers we followed the papyrus through the scan for 0.4 mm, without looking at any layer. Of the walks on clear papyrus (37,655, 22,179, 15,487) 92, 88 and 90 percent end on the layer
+  they started from (PHerc. 1756p, cass94snumero upper, lower), 4, 7 and 5 percent end on another strand or sheet.
+- **Coverage.** 83 percent of the papyrus of PHerc. 1756p, 81 percent of cass94snumero has a layer within 0.07 mm.
+- **Doubtful places are marked.** Switch on "Doubtful places" on the page, or use the masks in `SAMPLE/doubt/`. Twelve signs (torn votes, walks that leave, bends, crowding and more) are weighed by a model that learned on one
+  block and is used on another. On cass94snumero it marks 12 and 16 percent of the surface. In a marked place our layer and the sheet Forrest traced part about every second time, elsewhere 8 to 9 times in 100.
+  It misses more than half of the jumps, so an unmarked place is likely right, not certain.
 - **Ink** is what a model sees. It is not a reading, it also marks some fibres and cracks.
-- **Numbers.** 46 layers, 308 cm2. 91 percent of the surface lies on papyrus, 2.2 percent repeats a sheet that another layer already has.
+- **Numbers.** 115 layers, 1,483 cm2. 88 percent of the surface lies on papyrus, 1.8 percent repeats a sheet that another layer already has.
 
 Found a jump? Open an issue with the place, the next version mends it.
 
@@ -71,9 +76,11 @@ Found a jump? Open an issue with the place, the next version mends it.
 | path | content |
 |---|---|
 | `SAMPLE/layers/SAMPLE_l001` ... | one tifxyz a layer, a node every 16 voxels of the public volume. The writing of a layer faces the next higher number |
+| `SAMPLE/second_layers/` | smaller pieces where a second sheet carries the number of a layer |
 | `SAMPLE/pictures/` | every layer as one picture, papyrus with the ink over it, 32.6 um a pixel |
 | `SAMPLE/ink/` | the ink map alone, same size |
 | `SAMPLE/layers.csv` | area and height of every layer |
+| `SAMPLE/doubt/` | one mask a layer, a pixel for every mesh node, white where the layer may be wrong |
 | `SAMPLE/facts.json` | the measurements of this README |
 | `locate.py` | which layers a point or a segment lies on |
 
