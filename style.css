@@ -68,3 +68,21 @@ a { color: var(--blue); }
 #samples { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 0 }
 #samples a { color: inherit; opacity: .6; text-decoration: none; padding: 1px 2px }
 #samples a.on { opacity: 1; border-bottom: 2px solid #c9b48a }
+@media (max-width: 800px) {
+  header h1 { display: none; }
+  #samples { width: calc(100% - 84px); flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: none; min-height: 34px; align-items: center; }
+  #tools { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; min-height: 34px; }
+}
+@media (max-width: 480px) {
+  #tools { gap: 6px 10px; font-size: 12.5px; }
+  #tools input[type=range] { width: 46px; }
+  #tools input[type=text] { width: 62px; }
+}
+@media (min-width: 801px) and (max-width: 1360px) {
+  header { height: 88px; flex-wrap: wrap; gap: 0 16px; align-content: center; }
+  header p { display: none; }
+  #samples { flex: 1; flex-wrap: nowrap; white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
+  #tools { width: 100%; margin: 5px 0 0; gap: 7px 12px; }
+  #tools input[type=text] { flex: 0 1 150px; min-width: 70px; }
+  #view { inset: 88px 0 74px 0; }
+}
