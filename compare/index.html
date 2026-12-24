@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three tracings of the same papyrus, side by side</title>
+<meta name="description" content="A closed block of Herculaneum papyrus, traced by three people. Slide one tracing over the other on the same planes of the scan, see where each one misses papyrus or draws a sheet twice, and run the same test on your own sheets.">
+<meta property="og:title" content="Three tracings of the same papyrus, side by side">
+<meta property="og:description" content="Slide one tracing over the other on the same planes of the scan. The faults are painted by the same rule for everybody, and the test runs on your own sheets too.">
+<meta property="og:image" content="https://andreashad04.github.io/herculaneum-stacks/compare/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://andreashad04.github.io/herculaneum-stacks/compare/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg stroke='%23c9b48a' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M5 9h22M5 16h22M5 23h22'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="compare.css?v=1">
+</head>
+<body>
+<header><a href="../">Herculaneum stacks</a><a href="https://github.com/AndreasHad04/herculaneum-stacks">GitHub</a></header>
+<main>
+<h1>Three tracings of the same papyrus</h1>
+<p class="lead">Qual, Forrest and I traced the same closed block of papyrus, PHerc. 1756p. Here all three lie on the same planes of the scan, and every fault is painted by the same rule. Drag the line in the middle, zoom in, change the plane.</p>
+<div id="bar">
+  <div id="blocks" role="group" aria-label="Block"></div>
+  <label>Left <select id="a"></select></label>
+  <label>Right <select id="b"></select></label>
+  <label class="grow">Plane <input id="plane" type="range" min="0" max="23" value="0"><output id="zval"></output></label>
+  <label><input id="faults" type="checkbox" checked> Show faults</label>
+</div>
+<div id="stage">
+  <canvas id="cv"></canvas>
+  <div id="ta" class="tag"></div><div id="tb" class="tag"></div>
+  <div id="knob" role="slider" tabindex="0" aria-label="Border between the left and the right tracing"><i></i></div>
+  <div id="ruler"><i></i><span></span></div>
+  <div id="where"></div>
+  <div id="zoom"><button type="button" id="in" aria-label="Zoom in">+</button><button type="button" id="out" aria-label="Zoom out">&minus;</button></div>
+  <div id="note" role="status"></div>
+</div>
+<p id="legend"><span class="f"><i class="miss"></i>papyrus that no sheet reaches</span><span class="f"><i class="twice"></i>the same sheet drawn twice</span><span class="f"><i class="off"></i>a sheet that lies beside the papyrus</span><span class="f"><i class="line"></i>sheet</span><span class="p">Every sheet has its own colour.</span></p>
+<h2>All 24 planes together</h2>
+<div class="scroll"><table id="table"></table></div>
+<h2>Which one should I use?</h2>
+<div id="use"></div>
+<h2>Test your own sheets</h2>
+<p>The test is one script and a folder of planes cut out of the public volume. It takes any set of tifxyz surfaces in the voxels of that volume and prints the first rows of the table above. The check at the end reads the planes from the public server again, so nobody has to trust my copies.</p>
+<pre>git clone https://github.com/AndreasHad04/herculaneum-stacks
+cd herculaneum-stacks
+pip install -r requirements.txt
+python compare/compare.py PHerc1756p mine=path/to/my_sheets ours=PHerc1756p/layers,PHerc1756p/second_layers
+python compare/compare.py PHerc1756p mine=path/to/my_sheets --check</pre>
+<p>Send me a link to a set and it goes on this page, with its numbers as they are.</p>
+<h2>What the test does not see</h2>
+<p>The shell of the sample holder is as bright as papyrus. It is masked out by one rule for all sets. Where it touches the block a little of it stays in, and a little papyrus goes out with it.</p>
+<p>A sheet that slips onto its neighbour half way still lies on papyrus, so the first rows cannot tell. The last rows can: they follow the sheets that somebody else traced and count how much of each stays on one sheet. None of these tracings is finished, and a fault in one of them can also sit in the one it is measured against.</p>
+<p class="small">Scans: Vesuvius Challenge and EduceLab, CC BY-NC 4.0. Sheets: Qual and Forrest, from their public folders on dl.ash2txt.org, shown here as lines only.</p>
+</main>
+<script src="compare.js?v=1"></script>
+</body>
+</html>
