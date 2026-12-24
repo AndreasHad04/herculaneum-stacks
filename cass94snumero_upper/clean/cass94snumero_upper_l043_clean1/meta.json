@@ -1,0 +1,34 @@
+{
+ "format": "tifxyz",
+ "type": "seg",
+ "scale": [
+  0.0625,
+  0.0625
+ ],
+ "scroll": "cass94snumero_upper",
+ "volume": "20261223085728",
+ "voxel_um": 8.139,
+ "uuid": "cass94snumero_upper_l043_clean1",
+ "layer": 43,
+ "rows": [
+  219,
+  546
+ ],
+ "columns": [
+  28,
+  115
+ ],
+ "area_cm2": 2.06,
+ "bbox": [
+  [
+   2348.65625,
+   2242.3125,
+   4201.71875
+  ],
+  [
+   3828.78125,
+   2654.125,
+   9398.53125
+  ]
+ ]
+}
