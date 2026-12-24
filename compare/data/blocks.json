@@ -1,1 +1,127 @@
-{"v":"1.1","blocks":[{"block":"PHerc1756p","title":"PHerc. 1756p","planes":[664,840,1016,1192,1368,1544,1720,1896,2072,2248,2424,2600,2776,2952,3128,3304,3480,3656,3832,4008,4184,4360,4536,4712],"corner":[2215,566],"size":[1495,4581],"um":8.139,"level":81.0,"judge":{"qual":{"forrest":{"on_a_sheet":0.80371,"of_these_on_one":0.75312},"ours":{"on_a_sheet":0.88988,"of_these_on_one":0.79114}},"forrest":{"qual":{"on_a_sheet":0.978,"of_these_on_one":0.85869},"ours":{"on_a_sheet":0.94983,"of_these_on_one":0.89747}},"ours":{"qual":{"on_a_sheet":0.92761,"of_these_on_one":0.80692},"forrest":{"on_a_sheet":0.826,"of_these_on_one":0.81326}}},"use":["<b>Every sheet in its order, flat, with the writing:</b> <a href=\"https://github.com/AndreasHad04/herculaneum-stacks\">herculaneum-stacks</a>. Its layers carry one count from one side of the block to the other, with ink maps, papyrus pictures and the doubtful places marked. 94.2 percent of the papyrus has a layer.","<b>Pieces you can build on without looking at each one:</b> the 25 clean parts in the same download, 54 cm<sup>2</sup>. Only what passes every check is in them.","<b>By the three rows that need no judge:</b> <a href=\"https://github.com/AndreasHad04/herculaneum-stacks\">herculaneum-stacks</a> lies on papyrus most closely (94.7 percent) and repeats the least (0.2 percent). It also reaches the most papyrus (94.2 percent, <a href=\"https://dl.ash2txt.org/community-uploads/qual/PHerc1756p/sandwich-v5/\">sandwich-v5</a> 91.5).","<b>A second opinion:</b> <a href=\"https://dl.ash2txt.org/community-uploads/forrest/volcomp/PHerc1756p/segments/max-sheets-20261223/\">max-sheets</a>. Traced apart from the others, 63 pieces that reach 83.6 percent of the papyrus. Where two tracings agree on a sheet, you are on firmer ground.","<b>Large smooth sheets from a surface model:</b> <a href=\"https://dl.ash2txt.org/community-uploads/qual/PHerc1756p/sandwich-v5/\">sandwich-v5</a>, 52 sheets that reach 91.5 percent."],"start":{"left":"qual","right":"ours","z":3656,"x":2022.0,"y":781.0,"zoom":1.15},"sets":{"qual":{"label":"sandwich-v5","by":"Qual, 19 December","short":"Qual","link":"https://dl.ash2txt.org/community-uploads/qual/PHerc1756p/sandwich-v5/","sheets":52,"cm2":385.6,"reached":0.91456,"on_papyrus":0.87985,"twice":0.16017},"forrest":{"label":"max-sheets","by":"Forrest, 23 December","short":"Forrest","link":"https://dl.ash2txt.org/community-uploads/forrest/volcomp/PHerc1756p/segments/max-sheets-20261223/","sheets":63,"cm2":288.7,"reached":0.83623,"on_papyrus":0.92051,"twice":0.00949},"ours":{"label":"herculaneum-stacks","by":"Andreas, version 1.1","short":"Andreas","link":"https://github.com/AndreasHad04/herculaneum-stacks","sheets":129,"cm2":333.8,"reached":0.94246,"on_papyrus":0.94684,"twice":0.0023}}}]}
+{
+ "v": "12",
+ "blocks": [
+  {
+   "block": "PHerc1756p",
+   "title": "PHerc. 1756p",
+   "planes": [
+    664,
+    840,
+    1016,
+    1192,
+    1368,
+    1544,
+    1720,
+    1896,
+    2072,
+    2248,
+    2424,
+    2600,
+    2776,
+    2952,
+    3128,
+    3304,
+    3480,
+    3656,
+    3832,
+    4008,
+    4184,
+    4360,
+    4536,
+    4712
+   ],
+   "corner": [
+    2215,
+    566
+   ],
+   "size": [
+    1495,
+    4581
+   ],
+   "um": 8.139,
+   "level": 81.0,
+   "judge": {
+    "qual": {
+     "forrest": {
+      "on_a_sheet": 0.80371,
+      "of_these_on_one": 0.75312
+     },
+     "ours": {
+      "on_a_sheet": 0.88988,
+      "of_these_on_one": 0.79114
+     }
+    },
+    "forrest": {
+     "qual": {
+      "on_a_sheet": 0.978,
+      "of_these_on_one": 0.85869
+     },
+     "ours": {
+      "on_a_sheet": 0.94983,
+      "of_these_on_one": 0.89747
+     }
+    },
+    "ours": {
+     "qual": {
+      "on_a_sheet": 0.92761,
+      "of_these_on_one": 0.80692
+     },
+     "forrest": {
+      "on_a_sheet": 0.826,
+      "of_these_on_one": 0.81326
+     }
+    }
+   },
+   "use": [
+    "<b>Every sheet in its order, flat, with the writing:</b> <a href=\"https://github.com/AndreasHad04/herculaneum-stacks\">herculaneum-stacks</a>. Its layers carry one count from one side of the block to the other, with ink maps, papyrus pictures and the doubtful places marked. 94.2 percent of the papyrus has a layer.",
+    "<b>Pieces you can build on without looking at each one:</b> the 25 clean parts in the same download, 54 cm<sup>2</sup>. Only what passes every check is in them.",
+    "<b>Sheets that stay on their sheet:</b> <a href=\"https://dl.ash2txt.org/community-uploads/forrest/volcomp/PHerc1756p/segments/max-sheets-20261223/\">max-sheets</a>. By far the fewest skips of the three, 0.33 cm of skip line per cm<sup>2</sup> against 0.75 in <a href=\"https://github.com/AndreasHad04/herculaneum-stacks\">herculaneum-stacks</a> and 1.39 in <a href=\"https://dl.ash2txt.org/community-uploads/qual/PHerc1756p/sandwich-v5/\">sandwich-v5</a>. Its 63 pieces reach 83.6 percent of the papyrus.",
+    "<b>The most papyrus:</b> <a href=\"https://github.com/AndreasHad04/herculaneum-stacks\">herculaneum-stacks</a> reaches 94.2 percent and lies on papyrus most closely (94.7 percent), <a href=\"https://dl.ash2txt.org/community-uploads/qual/PHerc1756p/sandwich-v5/\">sandwich-v5</a> reaches 91.5 percent in 52 large smooth sheets.",
+    "<b>Where to be careful:</b> a sheet that skips still looks like papyrus. The red marks above show where, and the lists below give the place of every skip."
+   ],
+   "start": {
+    "left": "qual",
+    "right": "ours",
+    "z": 2776,
+    "x": 3300.0,
+    "y": 825.0,
+    "zoom": 1.15
+   },
+   "sets": {
+    "qual": {
+     "label": "sandwich-v5",
+     "by": "Qual, 19 December",
+     "short": "Qual",
+     "link": "https://dl.ash2txt.org/community-uploads/qual/PHerc1756p/sandwich-v5/",
+     "sheets": 52,
+     "cm2": 385.6,
+     "reached": 0.91456,
+     "on_papyrus": 0.87985,
+     "skip": 1.39
+    },
+    "forrest": {
+     "label": "max-sheets",
+     "by": "Forrest, 23 December",
+     "short": "Forrest",
+     "link": "https://dl.ash2txt.org/community-uploads/forrest/volcomp/PHerc1756p/segments/max-sheets-20261223/",
+     "sheets": 63,
+     "cm2": 288.7,
+     "reached": 0.83623,
+     "on_papyrus": 0.92051,
+     "skip": 0.33
+    },
+    "ours": {
+     "label": "herculaneum-stacks",
+     "by": "Andreas, version 1.1",
+     "short": "Andreas",
+     "link": "https://github.com/AndreasHad04/herculaneum-stacks",
+     "sheets": 129,
+     "cm2": 333.8,
+     "reached": 0.94246,
+     "on_papyrus": 0.94684,
+     "skip": 0.75
+    }
+   }
+  }
+ ]
+}

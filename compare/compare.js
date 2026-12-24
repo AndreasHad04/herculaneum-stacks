@@ -34,7 +34,7 @@ function side(s, x0, x1) {
     const d = cur.d[s], px = 1 / st.k, thin = Math.max(1.25 * px, .9);
     if (st.faults) g.drawImage(missing(cur, s), 0, 0, cur.im.width, cur.im.height);
     g.lineCap = g.lineJoin = 'round';
-    if (st.faults) for (const [l, col] of [[d.twice, '#ff3b30'], [d.off, '#ffb000']]) { g.strokeStyle = col; g.lineWidth = Math.max(4.6 * px, 3); g.beginPath(); for (const p of l) path(g, p, 0); g.stroke(); }
+    if (st.faults) for (const [l, col] of [[d.off, '#ffb000'], [d.skip, '#ff3b30']]) { g.strokeStyle = col; g.lineWidth = Math.max(4.6 * px, 3); g.beginPath(); for (const p of l) path(g, p, 0); g.stroke(); }
     g.lineWidth = thin;
     if (st.faults) { g.strokeStyle = 'rgba(255,250,235,.95)'; g.beginPath(); for (const l of d.lines) path(g, l, 1); g.stroke(); }
     else for (const l of d.lines) { g.strokeStyle = `hsl(${(l[0] * 137.5) % 360} 85% 64%)`; g.beginPath(); path(g, l, 1); g.stroke(); }
@@ -44,7 +44,7 @@ function side(s, x0, x1) {
 
 function tag(id, s) {
   const e = $(id), n = s && cur.d[s] && cur.d[s].n;
-  e.innerHTML = n ? `<b>${B.sets[s].label}</b><span>${pct(n.reached / Math.max(1, n.papyrus))} of the papyrus reached</span><span>${pct(n.twice / Math.max(1, n.line))} drawn twice</span>` : '<b>The scan alone</b>';
+  e.innerHTML = n ? `<b>${B.sets[s].label}</b><span>${pct(n.reached / Math.max(1, n.papyrus))} of the papyrus reached</span><span>${n.skips} skips on this plane</span>` : '<b>The scan alone</b>';
 }
 
 function paint() {
@@ -78,7 +78,9 @@ function table() {
   const num = (t, k, up) => { const b = best(k, up); return row(t, i => { const v = +(100 * B.sets[i][k]).toFixed(1); return v === b ? `<b>${v}</b>` : v; }); };
   let h = `<thead><tr><td></td>${s.map(i => `<th scope="col"><a href="${B.sets[i].link}">${B.sets[i].label}</a><small>${B.sets[i].by}</small></th>`).join('')}</tr></thead><tbody>`;
   h += row('Sheets', i => B.sets[i].sheets) + row('Surface, cm<sup>2</sup>', i => Math.round(B.sets[i].cm2));
-  h += num('Papyrus with a sheet within 0.075 mm, percent <small>higher is better</small>', 'reached', 1) + num('Surface that lies on papyrus, percent <small>higher is better</small>', 'on_papyrus', 1) + num('Surface drawn twice, percent <small>lower is better</small>', 'twice', 0);
+  h += num('Papyrus with a sheet within 0.075 mm, percent <small>higher is better</small>', 'reached', 1) + num('Surface that lies on papyrus, percent <small>higher is better</small>', 'on_papyrus', 1);
+  const low = Math.min(...s.map(i => B.sets[i].skip));
+  h += row('Skips, cm of line per cm<sup>2</sup> where it jumps to another sheet <small>lower is better</small>', i => B.sets[i].skip === low ? `<b>${B.sets[i].skip}</b>` : B.sets[i].skip);
   for (const j of s) h += row(`Of the sheets of ${B.sets[j].short}, how much stays on one sheet here, percent`, i => i === j ? '' : (100 * B.judge[j][i].of_these_on_one).toFixed(1).replace(/\.0$/, ''));
   $('table').innerHTML = h + '</tbody>'; $('use').innerHTML = B.use.map(p => `<p>${p}</p>`).join('');
 }
