@@ -1,9 +1,9 @@
 # Herculaneum stacks: layer by layer, laid flat, with ink
 
-In December 2026 the Vesuvius Challenge published scans of seven pieces of carbonised papyrus that were new to its data. They look like flat blocks, about
-a centimetre thick. This repository takes them apart on the computer: every layer gets a number, is laid flat and searched for ink.
+In December 2026 the Vesuvius Challenge published scans of seven pieces of carbonised papyrus that were new to its data. They look like flat blocks, 5 to
+9 mm thick. This repository takes them apart on the computer: every layer gets a number, is laid flat and searched for ink.
 
-The first one, **PHerc. 1756p**, is 46 layers thick, and most of them carry rows of clear letters. Two more are being read now: **cass94snumero**, which turns out to be a roll that was
+The first one, **PHerc. 1756p**, is 46 layers thick, and about half of them carry rows of clear letters. Two more are being read now: **cass94snumero**, which turns out to be a roll that was
 pressed flat, and **PHerc. 1585p**, the thickest of the three.
 
 **This is a first pass, not finished.** Papyrus is missing where layers are torn or pressed into one, and in places a layer jumps onto its neighbour. Look at the
@@ -17,7 +17,7 @@ spot in the scan before you build on it. [How far to trust it](#how-far-to-trust
 
 | piece | layers | area | size | what is on it |
 |---|---|---|---|---|
-| [PHerc. 1756p](https://andreashad04.github.io/herculaneum-stacks/?s=PHerc1756p) | 46 | 308 cm2 | 3.7 cm tall, up to 3.6 cm wide | rows of clear letters on most layers |
+| [PHerc. 1756p](https://andreashad04.github.io/herculaneum-stacks/?s=PHerc1756p) | 46 | 308 cm2 | 3.7 cm tall, up to 3.6 cm wide | rows of clear letters on about half of the layers |
 
 ![One plane of the scan of PHerc. 1756p, plain and with the 46 layers drawn in](figures/section_1756p.jpg)
 
@@ -71,7 +71,6 @@ Found a jump? Open an issue with the place, the next version mends it.
 | path | content |
 |---|---|
 | `SAMPLE/layers/SAMPLE_l001` ... | one tifxyz a layer, a node every 16 voxels of the public volume |
-| `SAMPLE/second_layers/` | smaller pieces where a second sheet carries the number of a layer |
 | `SAMPLE/pictures/` | every layer as one picture, papyrus with the ink over it, 32.6 um a pixel |
 | `SAMPLE/ink/` | the ink map alone, same size |
 | `SAMPLE/layers.csv` | area and height of every layer |
