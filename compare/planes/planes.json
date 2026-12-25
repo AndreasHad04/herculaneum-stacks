@@ -1,6 +1,6 @@
 {
  "PHerc1756p": {
-  "volume": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc1756p/volumes/20261223124147-8.139um-1.6m-99keV-masked.zarr",
+  "volume": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc1756p/volumes/20261223124147-8.139um-1.6m-99keV-masked-fast-q1-c64-v0.3.2.vcd3d.zarr",
   "voxel_um": 8.139,
   "level": 81.0,
   "corner": [

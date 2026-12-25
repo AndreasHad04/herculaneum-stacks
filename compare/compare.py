@@ -20,6 +20,7 @@ again.
 """
 import argparse
 import json
+import time
 from pathlib import Path
 
 import cv2
@@ -172,15 +173,30 @@ def judge(sheets, pieces, least_cm2, um):
     return dict(on_a_sheet=on / max(every, 1), of_these_on_one=one / max(on, 1))
 
 
+def again(call, tries=6):
+    """The server drops a connection now and then, so the same call goes out again after a short wait."""
+    for t in range(tries):
+        try:
+            return call()
+        except Exception:
+            if t == tries - 1:
+                raise
+            time.sleep(3 * (t + 1))
+
+
 def read_planes(block, info, check):
     out = []
+    if check:
+        import aiohttp
+        import vc_delta3d  # the scans are packed with this codec, pip install zarr vc-delta3d fsspec aiohttp
+        import zarr
+        quiet = aiohttp.ClientTimeout(total=None, sock_connect=30, sock_read=60)  # a silent line is given up, a slow one is not
+        v = again(lambda: zarr.open(info['volume'], mode='r', storage_options={'client_kwargs': {'timeout': quiet}})['0'])
     for z in info['planes']:
         im = cv2.imread(str(HERE / 'planes' / f'{block}_z{z:05d}.png'), 0)
         if check:
-            import zarr
-            v = zarr.open(info['volume'], mode='r')['0']
             y, x = info['corner']
-            same = np.array_equal(np.asarray(v[z, y:y + im.shape[0], x:x + im.shape[1]]), im)
+            same = np.array_equal(again(lambda z=z: np.asarray(v[z, y:y + im.shape[0], x:x + im.shape[1]])), im)
             print(f'plane {z}: {"same as the public volume" if same else "NOT the public volume"}')
         out.append((z, im, cv2.imread(str(HERE / 'planes' / f'{block}_z{z:05d}_block.png'), 0)))
     return out
