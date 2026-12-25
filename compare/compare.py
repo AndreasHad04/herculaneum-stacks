@@ -7,7 +7,7 @@ voxels of the public volume. Sheets whose meta.json names the earlier export of 
 
   reached      share of the papyrus that has a sheet within 0.075 mm
   on papyrus   share of the sheet lines that lie on papyrus (papyrus within 2 voxels)
-  close        share of the sheet lines with another sheet of the same set closer than 0.05 mm. That is one sheet drawn twice
+  close        share of the sheet lines with another sheet of the same set closer than 0.05 mm. Either one sheet drawn twice or two sheets pressed together, the planes cannot tell
                or two sheets pressed together, the distance alone cannot tell which
 
 A sheet that skips to its neighbour half way does not show in these numbers, the page has the skips.
