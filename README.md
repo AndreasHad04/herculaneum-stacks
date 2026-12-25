@@ -89,7 +89,7 @@ The method is the one of [PHerc. 139](https://github.com/AndreasHad04/pherc139-u
 1. **Winding phase.** The public winding surface model v3 runs on the scan in 192 voxel tiles. In every tile its phase is a whole number on each sheet,
    but each tile starts counting anywhere.
 2. **One number for every sheet.** All tiles are tied into one count by minimum cuts over the whole graph. Short walks along the papyrus fibres in the scan itself
-   vote on which points belong to one sheet, and where a sheet has a hole its bend on both sides votes on how it goes on. Nobody traced a surface, set a seed or marked a point.
+   vote on which points belong to one sheet, and where a sheet has a hole its bend on both sides votes on how it goes on. A small net weighs these votes. It learned from sheets that Forrest traced on the other blocks, never on the block it is used for. Nobody traced a surface, set a seed or marked a point.
 3. **Laying flat.** The sheets are the level sets of that field. The points of one sheet are linked to their neighbours and laid into the plane as rigidly as
    possible. Places stretched more than 1.5 times are cut out, and so is everything that runs through air. The sample holder is as bright as papyrus but has no fibres, so smooth surface near it is left out too.
    In PHerc. 1756p every node then moves along the normal into the middle of its papyrus, and the rims grow on as far as the papyrus does. Where a sheet has split in two, or papyrus without a number lies
@@ -100,7 +100,7 @@ The code follows under MIT in January.
 
 ## How far to trust it
 
-- **Against sheets traced by somebody else.** None of them went into the count. Of the surface of these sheets (2 cm2 and more) that lies on our layers, this much stays on one layer: PHerc. 1756p 79 percent of Qual's and 90 percent of Forrest's, cass94snumero 80 and 79 percent, PHerc. 1585p 78 percent of Forrest's. The settings of the count
+- **Against sheets traced by somebody else.** No sheet of a block went into the count of that block. (The net that weighs the votes learned from Forrest's sheets on the other blocks.) Of the surface of these sheets (2 cm2 and more) that lies on our layers, this much stays on one layer: PHerc. 1756p 79 percent of Qual's and 90 percent of Forrest's, cass94snumero 80 and 79 percent, PHerc. 1585p 78 percent of Forrest's. The settings of the count
   were chosen on PHerc. 1756p with Forrest's sheets as the judge, so take its numbers as the best case.
 - **Against the scan alone.** From points on the layers we followed the papyrus through the scan for 0.4 mm, without looking at any layer. Of the walks on clear papyrus (111,277, 22,179, 15,487, 35,769) 90, 88, 90 and 90 percent end on the layer
   they started from (PHerc. 1756p, cass94snumero upper, lower, PHerc. 1585p), 6, 7, 5 and 6 percent end on another strand or sheet.
@@ -160,4 +160,4 @@ Everything in one go: [version 1.1](https://github.com/AndreasHad04/herculaneum-
 
 Scripts: MIT. Meshes, ink maps and pictures: CC BY-NC 4.0, because they come from the scans of the Vesuvius Challenge.
 Scans: Vesuvius Challenge and EduceLab. Winding surface model v3: Sean Johnson and the Vesuvius Challenge team. Studio ink model: Priyank Aranke.
-The public sheets of Qual and Forrest served as an independent check, none of them went into the count. The comparison page shows them as lines. The page uses OpenSeadragon.
+The public sheets of Qual and Forrest served as a check of the block they lie in. The net that weighs the votes learned from Forrest's sheets on the other blocks. The comparison page shows them as lines. The page uses OpenSeadragon.
