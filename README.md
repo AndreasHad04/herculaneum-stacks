@@ -12,7 +12,7 @@ An experiment in opening seven flat blocks of papyrus sheet by sheet on the comp
 - 106 of the 161 carry a doubt mark, 55 do not. A place picked blindly on a line has a mark as near in 22 of 100 cases. So look at the spot in the scan before you build on it, also where there is no mark.
 - The scan test that helped on rolled scrolls sees only 7 of the 65 jumps here, so I did not use it. Where two sheets are pressed together there is no gap to hold on to.
 - 93.1 to 96.7 percent of the papyrus of a block has a layer. The rest is torn or pressed into its neighbour.
-- Black in the pictures is what an ink model puts out. Nobody has read it, and the model also marks fibres and cracks.
+- Black in the pictures is what an ink model puts out, and the model also marks fibres and cracks. On layers 25 and 31 of PHerc. 525 it is writing: Sean Johnson of the Vesuvius Challenge found it with the page on the morning this version came out and [posted it](https://discord.com/channels/1079907749569237093/1079907750265499772/1586262022155276379). I have not read any of it myself.
 
 **[Look at the layers in your browser](https://andreashad04.github.io/herculaneum-stacks/)** (nothing to install, works on a phone)
 
