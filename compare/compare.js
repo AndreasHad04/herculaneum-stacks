@@ -1,12 +1,12 @@
 'use strict';
 const $ = id => document.getElementById(id), cv = $('cv'), g = cv.getContext('2d'), stage = $('stage');
-const pct = x => (100 * x).toFixed(1).replace(/\.0$/, '') + ' percent', cache = new Map();
-let B, all, st = { block: '', z: 0, a: '', b: '', cut: .5, faults: true, x: 0, y: 0, k: .5 }, cur = null, want = 0, dpr = 1, W = 1, H = 1;
+const cache = new Map();
+let B, all, seen, st = { block: '', z: 0, a: '', b: '', cut: .5, faults: false, x: 0, y: 0, k: .5 }, cur = null, want = 0, dpr = 1, W = 1, H = 1;
 
 const layer = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
 const path = (c, l, from) => { c.moveTo(l[from] / 2, l[from + 1] / 2); for (let i = from + 2; i < l.length; i += 2) c.lineTo(l[i] / 2, l[i + 1] / 2); };
 
-/* papyrus of this plane that no sheet of the set comes near, painted at a third of the size */
+/* papyrus of this plane that no layer of mine comes near, painted at a third of the size. Faults are painted on my own layers only */
 function missing(p, s) {
   if (p.gap[s]) return p.gap[s];
   const f = 1 / 3, w = Math.ceil(p.im.width * f), h = Math.ceil(p.im.height * f), c = layer(w, h), t = c.getContext('2d', { willReadFrequently: true });
@@ -31,20 +31,20 @@ function side(s, x0, x1) {
   g.setTransform(st.k * dpr, 0, 0, st.k * dpr, (W / 2 - st.x * st.k) * dpr, (H / 2 - st.y * st.k) * dpr);
   g.imageSmoothingEnabled = st.k < 2.5; g.drawImage(cur.im, 0, 0);
   if (s && cur.d[s]) {
-    const d = cur.d[s], px = 1 / st.k, thin = Math.max(1.25 * px, .9);
-    if (st.faults) g.drawImage(missing(cur, s), 0, 0, cur.im.width, cur.im.height);
+    const d = cur.d[s], mine = st.faults && s === 'ours', px = 1 / st.k, dot = Math.max(2.1 * px, .9);
+    if (mine) g.drawImage(missing(cur, s), 0, 0, cur.im.width, cur.im.height);
     g.lineCap = g.lineJoin = 'round';
-    if (st.faults) for (const [l, col] of [[d.off, '#ffb000'], [d.skip, '#ff3b30']]) { g.strokeStyle = col; g.lineWidth = Math.max(4.6 * px, 3); g.beginPath(); for (const p of l) path(g, p, 0); g.stroke(); }
-    g.lineWidth = thin;
-    if (st.faults) { g.strokeStyle = 'rgba(255,250,235,.95)'; g.beginPath(); for (const l of d.lines) path(g, l, 1); g.stroke(); }
+    if (mine) for (const [l, col] of [[d.off, '#ffb000'], [d.skip, '#ff3b30']]) { g.strokeStyle = col; g.lineWidth = Math.max(4.6 * px, 3); g.beginPath(); for (const p of l) path(g, p, 0); g.stroke(); }
+    g.lineWidth = dot; g.setLineDash([0, Math.max(5.6 * px, 2.4)]);   // dots, a full line would hide the gap it crosses
+    if (mine) { g.strokeStyle = 'rgba(255,250,235,.95)'; g.beginPath(); for (const l of d.lines) path(g, l, 1); g.stroke(); }
     else for (const l of d.lines) { g.strokeStyle = `hsl(${(l[0] * 137.5) % 360} 85% 64%)`; g.beginPath(); path(g, l, 1); g.stroke(); }
+    g.setLineDash([]);
   }
   g.restore();
 }
 
 function tag(id, s) {
-  const e = $(id), n = s && cur.d[s] && cur.d[s].n;
-  e.innerHTML = n ? `<b>${B.sets[s].label}</b><span>${pct(n.reached / Math.max(1, n.papyrus))} of the papyrus reached</span><span>${n.skips} skips on this plane</span>` : '<b>The scan alone</b>';
+  $(id).innerHTML = s && cur.d[s] ? `<b>${B.sets[s].label}</b><span>${B.sets[s].by}</span>` : '<b>The scan alone</b>';
 }
 
 function paint() {
@@ -72,17 +72,13 @@ function fit() { const r = stage.getBoundingClientRect(); W = r.width; H = r.hei
 function hold() { const [h, w] = B.size, lo = Math.min(W / w, H / h) * .9; st.k = Math.min(8, Math.max(lo, st.k)); st.x = Math.min(w, Math.max(0, st.x)); st.y = Math.min(h, Math.max(0, st.y)); }
 function zoom(f, cx, cy) { const x = st.x + (cx - W / 2) / st.k, y = st.y + (cy - H / 2) / st.k; st.k *= f; hold(); st.x = x - (cx - W / 2) / st.k; st.y = y - (cy - H / 2) / st.k; hold(); draw(); mark(); }
 
-function table() {
-  const s = Object.keys(B.sets), best = (k, up) => { const v = s.map(i => +(100 * B.sets[i][k]).toFixed(1)); return up ? Math.max(...v) : Math.min(...v); };
-  const row = (t, f) => `<tr><th scope="row">${t}</th>${s.map(i => `<td>${f(i)}</td>`).join('')}</tr>`;
-  const num = (t, k, up) => { const b = best(k, up); return row(t, i => { const v = +(100 * B.sets[i][k]).toFixed(1); return v === b ? `<b>${v}</b>` : v; }); };
-  let h = `<thead><tr><td></td>${s.map(i => `<th scope="col"><a href="${B.sets[i].link}">${B.sets[i].label}</a><small>${B.sets[i].by}</small></th>`).join('')}</tr></thead><tbody>`;
-  h += row('Sheets', i => B.sets[i].sheets) + row('Surface, cm<sup>2</sup>', i => Math.round(B.sets[i].cm2));
-  h += num('Papyrus with a sheet within 0.075 mm, percent <small>higher is better</small>', 'reached', 1) + num('Surface that lies on papyrus, percent <small>higher is better</small>', 'on_papyrus', 1);
-  const low = Math.min(...s.map(i => B.sets[i].skip));
-  h += row('Skips, cm of line per cm<sup>2</sup> where it jumps to another sheet <small>lower is better</small>', i => B.sets[i].skip === low ? `<b>${B.sets[i].skip}</b>` : B.sets[i].skip);
-  for (const j of s) h += row(`Of the sheets of ${B.sets[j].short}, how much stays on one sheet here, percent`, i => i === j ? '' : (100 * B.judge[j][i].of_these_on_one).toFixed(1).replace(/\.0$/, ''));
-  $('table').innerHTML = h + '</tbody>'; $('use').innerHTML = B.use.map(p => `<p>${p}</p>`).join('');
+/* the clear faults of the count on this block, every one with a link to its place on the page of the layers */
+function mine() {
+  const F = seen.filter(f => f[0].startsWith(B.block)), L = B.lists?.[0];
+  $('sets').innerHTML = Object.values(B.sets).map(s => `<li><a href="${s.link}">${s.label}</a>, ${s.by}</li>`).join('');
+  $('count').textContent = `${B.title}: ${F.length} clear faults in ${new Set(F.map(f => f[9])).size} places of 5 x 2.5 mm, ${F.filter(f => f[6] === 'no').length} of them without a doubt mark. There are more, what is hard to see is missing.`;
+  $('places').innerHTML = '<thead><tr><th scope="col">layer</th><th scope="col">what is wrong</th><th scope="col">place in the scan (z, y, x)</th><th scope="col">doubt mark</th></tr></thead><tbody>' + F.map(f => `<tr><th scope="row">${f[1]}</th><td>${f[2]}</td><td><a href="../?s=${f[0]}#z=${f[3]}&y=${f[4]}&x=${f[5]}${/^\d+$/.test(f[1]) ? '&layer=' + f[1] : ''}">${f[3]}, ${f[4]}, ${f[5]}</a></td><td>${f[8] === 'yes' ? 'cut out since' : f[6]}</td></tr>`).join('') + '</tbody>';
+  $('lists').innerHTML = L ? `The red marks as a list with places: <a href="${L[2]}">${B.title}</a>. The winding model found them.` : '';
 }
 
 function pick(name, keep) {
@@ -92,7 +88,7 @@ function pick(name, keep) {
   const o = s.map(i => `<option value="${i}">${B.sets[i].label}, ${B.sets[i].by}</option>`).join('') + '<option value="">The scan alone</option>';
   for (const k of ['a', 'b']) { $(k).innerHTML = o; $(k).value = st[k]; }
   $('plane').max = B.planes.length - 1; for (const b of $('blocks').children) b.setAttribute('aria-pressed', b.dataset.b === B.block);
-  hold(); table(); show();
+  hold(); mine(); show();
 }
 
 function hands() {
@@ -114,7 +110,7 @@ function hands() {
 }
 
 (async () => {
-  all = await fetch('data/blocks.json?t=' + Date.now()).then(r => r.json());
+  [all, seen] = await Promise.all(['data/blocks.json', 'faults.json'].map(f => fetch(f + '?t=' + Date.now()).then(r => r.json())));
   $('blocks').innerHTML = all.blocks.map(b => `<button type="button" data-b="${b.block}">${b.title}</button>`).join('');
   $('blocks').onclick = e => { const b = e.target.dataset.b; if (b) pick(b); };
   $('plane').oninput = e => { st.z = +e.target.value; show(); };
@@ -127,6 +123,6 @@ function hands() {
     pick(b.block); const i = b.planes.indexOf(+q.get('z')); if (i >= 0) st.z = i;
     for (const [k, n] of [['a', 'left'], ['b', 'right']]) if (q.has(n)) { st[k] = b.sets[q.get(n)] ? q.get(n) : ''; $(k).value = st[k]; }
     for (const [k, n] of [['x', 'x'], ['y', 'y'], ['k', 'zoom']]) if (+q.get(n) > 0) st[k] = +q.get(n);
-    if (q.get('faults') === '0') { $('faults').checked = false; $('faults').onchange({ target: $('faults') }); } hold(); show();
+    if (q.get('faults') === '1') { $('faults').checked = true; $('faults').onchange({ target: $('faults') }); } hold(); show();
   } else pick(all.blocks[0].block);
 })();

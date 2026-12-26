@@ -1,54 +1,108 @@
 [
- {
-  "id": "PHerc1585p",
-  "name": "PHerc. 1585p",
-  "layers": 75,
-  "note": "PHerc. 1585p is a stack of 75 layers with folds. The writing of every layer faces the next higher number, so layer 75 lies on top when you look at the writing. The clearest text is on layers 58 to 75.",
-  "start": [
-   141750,
-   330,
-   5800,
-   2500
-  ],
-  "fine": "../herculaneum-stacks-ct/PHerc1585p/"
- },
- {
-  "id": "PHerc1756p",
-  "name": "PHerc. 1756p",
-  "layers": 49,
-  "note": "PHerc. 1756p is a stack of 49 layers, bent and split into thin strands. The count runs from 3 to 51, of the sheets on both sides of them only small pieces are left. The writing of every layer faces the next higher number, so layer 51 lies on top when you look at the writing.",
-  "start": [
-   21960,
-   -230,
-   3720,
-   1880
-  ],
-  "fine": "../herculaneum-stacks-ct2/PHerc1756p/"
- },
- {
-  "id": "cass94snumero_upper",
-  "name": "cass94snumero, upper part",
-  "layers": 44,
-  "note": "The upper 44 of the 69 layers of cass94snumero. The writing of every layer faces the next higher number, so layer 44 lies on top when you look at the writing. In the lower part it faces the other way.",
-  "start": [
-   8300,
-   -60,
-   5560,
-   2950
-  ],
-  "fine": "../herculaneum-stacks-ct/cass94snumero_upper/"
- },
- {
-  "id": "cass94snumero_lower",
-  "name": "lower part",
-  "layers": 25,
-  "note": "The lower 25 of the 69 layers of cass94snumero. Layer 1 lies next to layer 1 of the upper part, in the middle of the block, and the writing of both parts faces away from there.",
-  "start": [
-   8370,
-   -60,
-   5400,
-   2880
-  ],
-  "fine": "../herculaneum-stacks-ct/cass94snumero_lower/"
- }
+{
+"id": "PHerc1585p",
+"name": "PHerc. 1585p",
+"layers": 86,
+"note": "PHerc. 1585p has 86 layers, the rows of marks are clearest from layer 65 on. The side with the marks faces the next higher number, so layer 88 lies on top when you look at them. The clearest marks are on layers 70 to 73.",
+"start": [
+102907,
+88,
+4459,
+2458
+],
+"fine": "../phyllo-ct-b/PHerc1585p/"
+},
+{
+"id": "PHerc1592p",
+"name": "PHerc. 1592p",
+"layers": 106,
+"note": "PHerc. 1592p is the largest of the blocks, 106 layers. The side with the marks faces the next higher number, so layer 110 lies on top when you look at them. The clearest marks are on layers 8 to 11.",
+"start": [
+4706,
+-77,
+5855,
+3550
+],
+"fine": "../phyllo-ct-d/PHerc1592p/"
+},
+{
+"id": "PHerc0525",
+"name": "PHerc. 525",
+"layers": 79,
+"note": "PHerc. 525 is a thick block of 79 layers. The side with the marks faces the next higher number, so layer 83 lies on top when you look at them. The clearest marks are on layer 31.",
+"start": [
+44559,
+78,
+2272,
+2522
+],
+"fine": "../phyllo-ct-c/PHerc0525/"
+},
+{
+"id": "cass94snumero_upper",
+"name": "cass94snumero, upper part",
+"layers": 54,
+"note": "cass94snumero is two flat pieces, one lying on the other. The upper one has 54 layers. The side with the marks faces the next higher number, so layer 55 lies on top when you look at them. The clearest marks are on layers 12 to 15.",
+"start": [
+13786,
+-310,
+5669,
+3319
+],
+"fine": "../phyllo-ct-a/cass94snumero_upper/"
+},
+{
+"id": "cass94snumero_lower",
+"name": "cass94snumero, lower part",
+"layers": 26,
+"note": "The lower piece of cass94snumero has 26 layers, the last ones are small. The side with the marks faces the next higher number, so layer 27 lies on top when you look at them. The clearest marks are on layers 2 to 5.",
+"start": [
+1037,
+-253,
+4999,
+2955
+],
+"fine": "../phyllo-ct-a/cass94snumero_lower/"
+},
+{
+"id": "PHerc1756p",
+"name": "PHerc. 1756p",
+"layers": 51,
+"note": "PHerc. 1756p is a stack of 51 layers, bent and split into thin strands. The side with the marks faces the next higher number, so layer 54 lies on top when you look at them. The clearest marks are on layers 51 to 53.",
+"start": [
+45735,
+-82,
+2166,
+1273
+],
+"fine": "../phyllo-ct-a/PHerc1756p/"
+},
+{
+"id": "PHerc1482p",
+"name": "PHerc. 1482p",
+"layers": 78,
+"note": "PHerc. 1482p is a block of 78 layers. Nobody knows yet which side is written. The ink model shows only bands and patches along the fibres.",
+"start": [
+74664,
+940,
+1959,
+843
+],
+"fine": "../phyllo-ct-a/PHerc1482p/",
+"ink": 0
+},
+{
+"id": "PHerc0608p",
+"name": "PHerc. 608p",
+"layers": 80,
+"note": "PHerc. 608p is a block of 80 layers. Nobody knows yet which side is written. The ink model shows only bands and patches along the fibres.",
+"start": [
+59091,
+-190,
+3743,
+1986
+],
+"fine": "../phyllo-ct-b/PHerc0608p/",
+"ink": 0
+}
 ]

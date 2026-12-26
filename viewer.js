@@ -13,6 +13,8 @@
   }
   document.title = `${S.name}, ${S.layers} layers laid flat`
   $('name').textContent = S.name
+  const row = $('samples'), mine = row.querySelector('.on')
+  row.scrollLeft = mine.offsetLeft - row.offsetLeft - (row.clientWidth - mine.offsetWidth) / 2   // on a narrow screen the row scrolls, the open block stands in its middle
   $('piece').textContent = S.note || ''
   const START = S.start                                // the opening view: left, top, width, height on the strip
   const P = await fetch(AT + 'turns.json').then(r => r.json())
@@ -121,8 +123,8 @@
     pin.className = 'pin'
     viewer.addOverlay({ element: pin, location: toView(f.x, f.y), checkResize: false })
     const mesh = `${SCROLL}_l${String(f.v.t).padStart(3, '0')}`
-    const at = full(f.p).join(', '), r = Math.round((f.y - f.v.y) * P.shrink / 16), c = Math.round((f.x - f.v.x) * P.shrink / 16)
-    $('card').innerHTML = `<b>${S.name}, layer ${f.v.t}</b><div>scan (z, y, x) <code>${at}</code></div><div>mesh <a target="_blank" rel="noopener" href="${REPO}/tree/main/${SCROLL}/layers/${mesh}">${mesh}</a>, row ${r}, column ${c}</div>`
+    const at = full(f.p).join(', '), r = Math.round((f.y - f.v.y) * P.shrink / 8), c = Math.round((f.x - f.v.x) * P.shrink / 8)   // the released meshes have a node every 8 voxels
+    $('card').innerHTML = `<b>${S.name}, layer ${f.v.t}</b><div>scan (z, y, x) <code>${at}</code></div><div>mesh <a target="_blank" rel="noopener" title="python get.py ${SCROLL}" href="${REPO}#use-it">${mesh}</a>, row ${r}, column ${c}</div>`
     for (const [name, text] of [['Copy coordinate', at], ['Copy link', link(f)]]) {
       const b = document.createElement('button')
       b.textContent = name
@@ -208,7 +210,7 @@
     }
     covers[dir].forEach(b => b && b.setOpacity($(box).checked ? 1 : 0))
   }
-  for (const box of ['doubt', 'clean']) {
+  for (const box of ['doubt']) {
     fetch(`${AT}${box}.json`).then(r => r.ok ? r.json() : null).catch(() => null).then(C => {
       if (!C) return
       $(box).parentElement.hidden = false
@@ -221,8 +223,8 @@
     const near = turns.reduce((a, b) => Math.abs(b.x + b.W / 2 - c) < Math.abs(a.x + a.W / 2 - c) ? b : a)
     const next = byNumber[near.t + by]
     if (!next) return note(by > 0 ? 'This is the last layer' : 'This is the first layer')
-    const c0 = viewer.viewport.getCenter(), one = strip.imageToViewportCoordinates(P.cell, 0).x - strip.imageToViewportCoordinates(0, 0).x
-    viewer.viewport.panTo(new OpenSeadragon.Point(c0.x + by * one, c0.y))   // same spot, next layer
+    const c0 = viewer.viewport.getCenter(), at = c - near.x + near.o - next.o     // same spot of the block, next layer
+    viewer.viewport.panTo(new OpenSeadragon.Point(toView(next.x + Math.min(Math.max(at, 0), next.W), 0).x, c0.y))
     note(`Layer ${next.t}`)
   }
   addEventListener('keydown', e => {
@@ -238,10 +240,10 @@
   $('about-open').onclick = () => { $('about').hidden = false }
   $('about-close').onclick = () => { $('about').hidden = true }
   $('about').onclick = e => { if (e.target === $('about')) $('about').hidden = true }
-  $('sub').textContent = `first automatic pass, not finished: ${turns.length} layers`
+  $('sub').textContent = `a first pass with many errors, ${turns.length} layers`
 
   const h = new URLSearchParams(location.hash.slice(1))
-  if (h.has('ink')) { $('ink').value = h.get('ink'); layers() }
+  if (h.has('ink') || S.ink !== undefined) { $('ink').value = h.has('ink') ? h.get('ink') : S.ink; layers() }   // a block without letters opens as bare papyrus
   if (h.has('z')) toPoint(+h.get('z'), +h.get('y'), +h.get('x'), +h.get('zoom') || 0, +h.get('layer') || 0)
   else if (h.has('layer')) toTurn(+h.get('layer'))
   else {                                               // open on the whole strip, then fly down to a page of text

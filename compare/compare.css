@@ -68,11 +68,13 @@ pre { background: var(--panel); border: 1px solid var(--line); border-radius: 8p
   h1 { font-size: 27px; }
   #bar { font-size: 14px; gap: 9px 12px; }
   #bar .grow { flex-basis: 100%; }
-  #blocks { width: 100%; }
-  #blocks button { flex: 1; padding: 7px 4px; }
+  #blocks { width: 100%; flex-wrap: wrap; gap: 5px; }
+  #blocks button, #blocks button:first-child, #blocks button:last-child { flex: 1 1 auto; padding: 7px 9px; margin: 0; border-radius: 6px; }
   select { padding: 6px 6px; max-width: 34vw; }
   #stage { height: 62vh; }
   .tag { font-size: 12px; padding: 6px 8px; top: 8px; }
   .tag b { font-size: 14px; }
   #where { display: none; }
 }
+#sets { margin: 8px 0; padding-left: 20px; }
+#places th, #places td { text-align: left; padding: 6px 34px 6px 0; }

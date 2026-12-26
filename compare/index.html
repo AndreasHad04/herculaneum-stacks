@@ -3,69 +3,60 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Three tracings of the same papyrus, side by side</title>
-<meta name="description" content="A closed block of Herculaneum papyrus, traced by three people. Slide one tracing over the other on the same planes of the scan, see where each one misses papyrus or skips to another sheet, and run the test on your own sheets.">
-<meta property="og:title" content="Three tracings of the same papyrus, side by side">
-<meta property="og:description" content="Slide one tracing over the other on the same planes of the scan. Missed papyrus and sheet skips are painted by the same rule for everybody.">
+<title>The same papyrus under different sets of sheets</title>
+<meta name="description" content="Closed blocks of Herculaneum papyrus with the sheets of up to three people. Slide one set over the other on the same planes of the scan. With a list of the faults I know of in my own layers.">
+<meta property="og:title" content="The same papyrus under different sets of sheets">
+<meta property="og:description" content="Slide the sheets of Forrest, Qual and mine over each other on the same planes of the scan. With a list of the faults I know of in my own layers.">
 <meta property="og:image" content="https://andreashad04.github.io/herculaneum-stacks/compare/cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://andreashad04.github.io/herculaneum-stacks/compare/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg stroke='%23c9b48a' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M5 9h22M5 16h22M5 23h22'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="stylesheet" href="compare.css?v=2">
+<link rel="stylesheet" href="compare.css?v=6">
 </head>
-<body>
-<header><a href="../">Herculaneum stacks</a><a href="https://github.com/AndreasHad04/herculaneum-stacks">GitHub</a></header>
+<body class="plain">
+<header><a href="../">PHYLLO</a><a href="https://github.com/AndreasHad04/herculaneum-stacks">GitHub</a></header>
 <main>
-<h1>Three tracings of the same papyrus</h1>
-<p class="lead">Qual, Forrest and I traced the same closed block of papyrus, PHerc. 1756p. Here all three lie on the same planes of the scan, and every fault is painted by the same rule. Drag the line in the middle, zoom in, change the plane.</p>
+<h1>The same papyrus under different sets of sheets</h1>
+<p class="lead">Forrest, Qual and I have made sheets for the same closed blocks. Here you can lay them over each other on the same planes of the scan. Where two sets go different ways at least one of them is wrong, and that has shown me many faults of my own. Choose a block, drag the line in the middle, zoom in, change the plane.</p>
 <div id="bar">
   <div id="blocks" role="group" aria-label="Block"></div>
   <label>Left <select id="a"></select></label>
   <label>Right <select id="b"></select></label>
   <label class="grow">Plane <input id="plane" type="range" min="0" max="23" value="0"><output id="zval"></output></label>
-  <label><input id="faults" type="checkbox" checked> Show faults</label>
+  <label><input id="faults" type="checkbox"> Show faults of my layers</label>
 </div>
 <div id="stage">
   <canvas id="cv"></canvas>
   <div id="ta" class="tag"></div><div id="tb" class="tag"></div>
-  <div id="knob" role="slider" tabindex="0" aria-label="Border between the left and the right tracing"><i></i></div>
+  <div id="knob" role="slider" tabindex="0" aria-label="Border between the left and the right set"><i></i></div>
   <div id="ruler"><i></i><span></span></div>
   <div id="where"></div>
   <div id="zoom"><button type="button" id="in" aria-label="Zoom in">+</button><button type="button" id="out" aria-label="Zoom out">&minus;</button></div>
   <div id="note" role="status"></div>
 </div>
-<p id="legend"><span class="f"><i class="miss"></i>papyrus that no sheet reaches</span><span class="f"><i class="twice"></i>skip, the line jumps to another sheet</span><span class="f"><i class="off"></i>a sheet that lies beside the papyrus</span><span class="f"><i class="line"></i>sheet</span><span class="p">Every sheet has its own colour.</span></p>
-<h2>All 24 planes together</h2>
-<div class="scroll"><table id="table"></table></div>
-<h2>Which one should I use?</h2>
-<div id="use"></div>
-<h2 id="skips">Skips on all three blocks</h2>
-<div class="scroll"><table>
-<thead><tr><td>cm of skip line per cm<sup>2</sup> <small>lower is better</small></td><th scope="col">Qual</th><th scope="col">Forrest</th><th scope="col">Andreas</th></tr></thead>
-<tbody>
-<tr><th scope="row">PHerc. 1756p</th><td>1.39</td><td><b>0.33</b></td><td>0.75</td></tr>
-<tr><th scope="row">cass94snumero</th><td><b>0.37</b></td><td>0.43</td><td>1.26</td></tr>
-<tr><th scope="row">PHerc. 1585p</th><td>not traced</td><td><b>0.50</b></td><td>0.94</td></tr>
-</tbody></table></div>
-<p>Two places of a sheet 0.4 mm apart are looked up in the public winding surface model v3, in the three crops where both lie deepest. If the model puts them on different sheets, the tracing has skipped between them. That is done for 40,000 pairs of every set. With pairs that do lie on neighbouring sheets the model says so in 86 to 99 of 100 cases, depending on the set.</p>
-<p>My layers are built from the same model, so the test may be a little kind to them. Counted without it, by how often a sheet of one tracing changes its number on another, the order on PHerc. 1756p stays the same.</p>
-<p>Every skip on PHerc. 1756p with its place, length and the coordinates in the scan it was traced on: <a href="skips/PHerc1756p_sandwich-v5.csv">sandwich-v5</a>, <a href="skips/PHerc1756p_max-sheets.csv">max-sheets</a>, <a href="skips/PHerc1756p_herculaneum-stacks.csv">herculaneum-stacks</a>. Patches under 0.6 mm<sup>2</sup> on another sheet are left out there and in the red marks.</p>
-<h2>Test your own sheets</h2>
-<p>The test is one script and a folder of planes cut out of the public volume. It takes any set of tifxyz surfaces in the voxels of that volume and prints how much papyrus they reach and how much of them lies on papyrus. The check at the end reads the planes from the public server again, so nobody has to trust my copies.</p>
+<p id="legend"><span class="f"><i class="miss"></i>papyrus that no layer of mine reaches</span><span class="f"><i class="twice"></i>my layer on another sheet, by the winding model</span><span class="f"><i class="off"></i>my layer beside the papyrus</span><span class="p">Every sheet has its own colour. It is drawn as dots, because a full line would hide the gap it crosses.</span></p>
+<h2>The sets on this block</h2>
+<ul id="sets"></ul>
+<p>Many thanks to Forrest and Qual for putting their surfaces online. They are shown here as dotted lines only, from their public folders. Forrest's surfaces of three blocks also taught a small net that votes in five of my blocks. It never voted in a block it had learned from.</p>
+<p>This page does not say which set to use. Look at the place you need. My layers are a first pass.</p>
+<h2>Faults in my layers that I know of</h2>
+<p id="said">28 places of 5 x 2.5 mm were drawn by lot and gone through line by line on enlarged pictures, twice, the second time without knowing what the first had found. 161 clear faults were found, there are probably about 175 or more. Of the 161, 65 are jumps onto the next sheet, 46 are stretches without papyrus, and 50 times the number changes along one sheet. 106 of the 161 carry a doubt mark, 55 do not. A place picked blindly on a line has a mark as near in 22 of 100 cases.</p>
+<p id="count"></p>
+<div class="scroll"><table id="places"></table></div>
+<p>The colours in the picture above come from a computer and are painted on my layers only. The red marks are places where the public winding surface model v3 puts a layer on another sheet. The count shows that they miss most of the jumps.</p>
+<p id="lists"></p>
+<p>If you see another one, please open an issue with the coordinate. The line at the bottom of the picture shows it.</p>
+<h2>Look at your own sheets</h2>
+<p>The script behind the colours takes any set of tifxyz surfaces in the voxels of the public volume. It prints how much of the papyrus they reach on 24 planes and how much of them lies on papyrus.</p>
 <pre>git clone https://github.com/AndreasHad04/herculaneum-stacks
 cd herculaneum-stacks
 pip install -r requirements.txt
-python compare/compare.py PHerc1756p mine=path/to/my_sheets ours=PHerc1756p/layers,PHerc1756p/second_layers
-python compare/compare.py PHerc1756p mine=path/to/my_sheets --check</pre>
-<p>Send me a link to a set and it goes on this page, with its numbers as they are.</p>
-<h2>What the test does not see</h2>
-<p>The shell of the sample holder is as bright as papyrus. It is masked out by one rule for all sets. Where it touches the block a little of it stays in, and a little papyrus goes out with it.</p>
-<p>A sheet that skips to its neighbour half way still lies on papyrus, so reach and papyrus alone say nothing about it. That is what the skips are counted for. The model that finds them makes mistakes of its own, most of all where the papyrus is split into thin strands. A single red mark is a place to look at, the sums are what can be compared.</p>
-<p>The last rows follow the sheets that somebody else traced and count how much of each stays on one sheet. None of these tracings is finished, and a fault in one of them can also sit in the one it is measured against.</p>
-<p class="small">Scans: Vesuvius Challenge and EduceLab, CC BY-NC 4.0. Sheets: Qual and Forrest, from their public folders on dl.ash2txt.org, shown here as lines only.</p>
+python compare/compare.py PHerc1756p mine=path/to/my_sheets</pre>
+<p>It cannot see a sheet that steps onto its neighbour, because such a sheet still lies on papyrus. The wall of the sample holder is as bright as papyrus. It is masked out, and where it touches the block a little of it stays in.</p>
+<p class="small">Scans: Vesuvius Challenge and EduceLab, CC BY-NC 4.0. Winding surface model v3: Vesuvius Challenge team. Sheets of Qual and Forrest: dl.ash2txt.org.</p>
 </main>
-<script src="compare.js?v=2"></script>
+<script src="compare.js?v=5"></script>
 </body>
 </html>
