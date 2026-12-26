@@ -129,3 +129,5 @@ Two things in my entries of 24 December were wrong. They said that none of the s
 
 Scripts: MIT. Meshes, masks, ink maps and pictures: CC BY-NC 4.0, because they come from the scans of the Vesuvius Challenge.
 Scans: Vesuvius Challenge and EduceLab. Winding surface model v3: Sean Johnson and the Vesuvius Challenge team. Studio ink model: Priyank Aranke (code MIT, weights CC BY-NC 4.0). The page uses OpenSeadragon.
+
+This work was supported by computing time awarded on the Aphroditi infrastructure of the High Performance Computing and AI Facility of The Cyprus Institute under project ID p423.
