@@ -2,7 +2,7 @@
 locate.py SAMPLE SEGMENT_FOLDER       which layers a tifxyz segment of yours lies on
 locate.py SAMPLE SEGMENT_FOLDER --csv numbers.csv   the same for every node: row, column, layer, distance, distance of the next layer
 
-SAMPLE is a folder of this repository, for example cass94snumero. Coordinates are full resolution voxels of its public volume.
+SAMPLE is a block you have fetched with get.py, for example cass94snumero_upper. Coordinates are full resolution voxels of its public volume.
 A segment that lies on more than one layer changes sheet somewhere, or our layer does."""
 import argparse
 import csv

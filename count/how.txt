@@ -1,0 +1,20 @@
+HOW THE FAULTS WERE COUNTED
+
+Places. 28 places by lot, four in every block, two in either part of cass94snumero. A mesh is drawn with the chance of its number of nodes, a node of it with equal chance, and an angle with equal chance. The cut through the scan stands on the layer at that node and runs along that angle, 5 mm wide and 2.5 mm high. The seed 2313766402 was written down before the draw and no place was drawn again. places.json has the node, the point in the scan and the angle.
+
+What counts, decided before the draw.
+  jump    a layer goes from one sheet over to another one while it is not broken
+  air     a layer runs 0.15 mm or more where there is no papyrus
+  strand  a layer lies on the sheet of another layer for 0.2 mm or more, or two layers cross, or a layer goes on after a break on another sheet. In the lists this kind is called "number changes along the sheet"
+One fault is one place on one layer.
+
+Two looks. Every place was cut into three pictures that overlap, enlarged to 4 pixels a voxel and more, once without and once with the layers drawn in. Every line was followed from one end to the other. What could be meant either way is not in the count. The second look did not know the marks of the first one. Both were closed with a hash before a doubt mark or a number of this set was laid beside them (sha256.txt).
+
+first_look.json: x and y are pixels of the cut, 2457 x 1228, 4 a voxel. sure 2 is a clear fault, 1 a doubtful one.
+second_look.json: px and py are pixels in one of the three pictures of a place. In the cut they lie at x = px - 52, px + 751 or px + 1555 for part 1, 2 or 3, and y = py - 22. The kind holder means the sample holder, those places are cut out of the set and not in the count.
+
+What only one look had was gone through once more: 25 of 127 such marks did not hold or named a spot twice, and they are not counted. A script that looks for line ends where another number goes on at the same height found 10 number changes more, each one was checked in the scan.
+
+faults.csv: the 161 clear faults with their place in the scan (voxels of the public volume). doubt_mark says whether a mark of this set lies within 0.25 mm on the same layer, found_by which look has it, cut_out_since that the place went out with the sample holder.
+
+faults_8_more_places.csv: 40 clear faults in 8 more places, drawn later with the seed 3751232776 and gone through once. The limits of the scan test were set on the first 28 places and not on these.

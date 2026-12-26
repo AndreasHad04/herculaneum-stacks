@@ -1,0 +1,12 @@
+{
+ "layers": 78,
+ "pieces": 483,
+ "cm2": 849.1,
+ "cm2_first_pieces": 653.7,
+ "planes": [
+  0,
+  6986
+ ],
+ "voxel_um": 8.141,
+ "node_voxels": 8
+}

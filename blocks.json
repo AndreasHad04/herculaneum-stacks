@@ -1,0 +1,101 @@
+{
+ "url": "https://github.com/AndreasHad04/herculaneum-stacks/releases/download/v1.2/",
+ "blocks": {
+  "PHerc1585p": {
+   "count": 86,
+   "cm2": 1824.0,
+   "layers": {
+    "bytes": 572207292,
+    "sha256": "0532fd86563a883defdd4b32962bddae0f7fe11376e11798dcb893ea16b0981b"
+   },
+   "vc3d": {
+    "bytes": 488213017,
+    "sha256": "ed40adef20dad57593aadf5b5cb436f05de254a9d418a0790a14075747af53e1"
+   }
+  },
+  "PHerc1592p": {
+   "count": 106,
+   "cm2": 2781.1,
+   "layers": {
+    "bytes": 861524672,
+    "sha256": "56d08e7d968771dc1a38a13a996e3276cd7e05382e1e83696365f7b0b9d1648e"
+   },
+   "vc3d": {
+    "bytes": 730908061,
+    "sha256": "21c87c1e7bb4b9840710a959c8ff1222a2906db8967db4fe3554de63e974aa45"
+   }
+  },
+  "PHerc0525": {
+   "count": 79,
+   "cm2": 1855.8,
+   "layers": {
+    "bytes": 560406925,
+    "sha256": "ee2ebce27de72434590b06582b704e74d5ea469e0c329d218e5551825d72d886"
+   },
+   "vc3d": {
+    "bytes": 471623796,
+    "sha256": "d60af7aeb947a936a56a62b3f374b9ada542323f546b0a8cf896ba07c7a8e5af"
+   }
+  },
+  "cass94snumero_upper": {
+   "count": 54,
+   "cm2": 1052.8,
+   "layers": {
+    "bytes": 324823364,
+    "sha256": "8861af81f5ff4c1b933a2003bc7910a2647617d0ff51cc0248da096f2c1bbd10"
+   },
+   "vc3d": {
+    "bytes": 276052855,
+    "sha256": "13c273b2fd9fbbf052e9011cd34f970650b64da277117d5a3f75100d90678f40"
+   }
+  },
+  "cass94snumero_lower": {
+   "count": 26,
+   "cm2": 284.6,
+   "layers": {
+    "bytes": 82734908,
+    "sha256": "0a5f21b596a315adbd45a0fd7a5f33a1f0769e27a18df8ca0a3489dc4a65af17"
+   },
+   "vc3d": {
+    "bytes": 71737842,
+    "sha256": "d6f2492528314644f051785731d9b0d509cac2e52e82527d577ee792498b0961"
+   }
+  },
+  "PHerc1756p": {
+   "count": 51,
+   "cm2": 329.0,
+   "layers": {
+    "bytes": 98156413,
+    "sha256": "10ed71034ed8adc9b35258ebc4707bba052787c05396b79572196b61dba7de78"
+   },
+   "vc3d": {
+    "bytes": 86202910,
+    "sha256": "dd0283882b801e7b15393527ea9d2a05349a4bc22799ac17b0e35390026e9178"
+   }
+  },
+  "PHerc1482p": {
+   "count": 78,
+   "cm2": 849.1,
+   "layers": {
+    "bytes": 259665094,
+    "sha256": "60c9b3dd2d63c1950b6d3e505f3067fc155a89df84fb7ef10b34eb807c01c8bd"
+   },
+   "vc3d": {
+    "bytes": 228005058,
+    "sha256": "c9d8ddf5cb4ffa433d5cff82b0e29df6f1ab24405a4a7a30cd51cd9115fc6152"
+   }
+  },
+  "PHerc0608p": {
+   "count": 80,
+   "cm2": 930.1,
+   "layers": {
+    "bytes": 297138072,
+    "sha256": "a0fe4d73ad7c3dc33c1548a35f32540cae3cc8925dff6dcbebb1b88a71341116"
+   },
+   "vc3d": {
+    "bytes": 261025477,
+    "sha256": "e6df1e8453d5145294ffc7e0cb9274ba2b16e375cbe6cf4b6f471f77e142ba57"
+   }
+  }
+ }
+}

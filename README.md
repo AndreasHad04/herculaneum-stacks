@@ -1,163 +1,131 @@
-# Herculaneum stacks: layer by layer, laid flat, with ink
+# PHYLLO
 
-In December 2026 the Vesuvius Challenge published scans of seven pieces of carbonised papyrus that were new to its data. They look like flat blocks, 5 to
-9 mm thick. This repository takes them apart on the computer: every layer gets a number, is laid flat and searched for ink.
+An experiment in opening seven flat blocks of papyrus sheet by sheet on the computer, version 1.2. It is a first pass and there are many errors in it.
 
-**PHerc. 1585p** is the richest: 75 layers, about 40 of them with rows of letters, whole columns of text on layers 58 to 75.
-**cass94snumero** is 69 layers thick. Ten of its upper 44 layers carry several rows of clear letters, thirteen more carry single words. The upper and the lower part have their writing on
-opposite sides, both facing away from the middle of the block. **PHerc. 1756p** has 49 thin layers, about half of them with rows of clear letters.
+![Three places in the scan, left as they are, right with the layers as thin dots and the clear faults circled](figures/cross_sections.jpg)
 
-**This is a first pass, not finished.** Papyrus is missing where layers are torn or pressed into one, and in places a layer jumps onto its neighbour. Look at the
-spot in the scan before you build on it. [How far to trust it](#how-far-to-trust-it) has the numbers.
+*Three places of 5 x 2.5 mm, drawn by lot, the first one each of PHerc. 1585p, PHerc. 1592p and PHerc. 525. Left the scan, right the same place with every layer as thin dots, blue and green in turn. The circles are clear faults: a layer steps onto the next sheet, runs where there is no papyrus, or its number changes along one sheet. Where a layer runs through a gap for less than 0.15 mm there is no circle. Yellow circles have no doubt mark in this set, the orange ones have. That is 12 of 14 here, over all 28 places it is 106 of 161.*
 
-**[Flip through the layers in your browser](https://andreashad04.github.io/herculaneum-stacks/)** (nothing to install, works on a phone)
+**What to know before you use it**
 
-[![Six layers of PHerc. 1585p laid flat, with rows of Greek letters](figures/p1585_layers.jpg)](https://andreashad04.github.io/herculaneum-stacks/)
+- 28 places of 5 x 2.5 mm were drawn by lot and gone through line by line on enlarged pictures, twice, the second time without knowing what the first had found. 161 clear faults were found, there are probably about 175 or more. Of the 161, 65 are jumps onto the next sheet, 46 are stretches without papyrus, and 50 times the number changes along one sheet. That is about one every 1.3 cm along a line.
+- 106 of the 161 carry a doubt mark, 55 do not. A place picked blindly on a line has a mark as near in 22 of 100 cases. So look at the spot in the scan before you build on it, also where there is no mark.
+- The scan test that helped on rolled scrolls sees only 7 of the 65 jumps here, so I did not use it. Where two sheets are pressed together there is no gap to hold on to.
+- 93.1 to 96.7 percent of the papyrus of a block has a layer. The rest is torn or pressed into its neighbour.
+- Black in the pictures is what an ink model puts out. Nobody has read it, and the model also marks fibres and cracks.
 
-*Layers 62, 66, 68, 71, 73 and 75 of PHerc. 1585p. Grey is the papyrus as the scan shows it, black is what the ink model sees. Nothing is retouched. White holes are places we left out, the layer is torn or not sure there.*
+**[Look at the layers in your browser](https://andreashad04.github.io/herculaneum-stacks/)** (nothing to install, works on a phone)
 
-https://github.com/user-attachments/assets/14f86991-f64e-43fc-96f5-8d97755d56cd
+## Why
 
-*PHerc. 1585p comes apart, sheet by sheet. Every sheet is a mesh of this repository. [Larger, and in 4K](https://andreashad04.github.io/herculaneum-stacks/film/)*
+In December 2026 the Vesuvius Challenge published the scans of seven pieces of carbonised papyrus that look like flat blocks, about a centimetre thick. I wanted to know how far a computer gets when it numbers all sheets of such a block at once, with nobody tracing a surface or setting a seed, and where that breaks. (Phyllo is Greek for a leaf.)
 
-| piece | layers | area | size | what is on it |
-|---|---|---|---|---|
-| [PHerc. 1585p](https://andreashad04.github.io/herculaneum-stacks/?s=PHerc1585p) | 75 | 1,538 cm2 | 6.7 cm tall, up to 6 cm wide | rows of letters on about 40 layers, whole columns on layers 58 to 75 |
-| [cass94snumero, upper part](https://andreashad04.github.io/herculaneum-stacks/?s=cass94snumero_upper) | 44 | 826 cm2 | 8.6 cm tall, up to 3.6 cm wide | several rows of clear letters on 10 layers, single words on 13 more |
-| [cass94snumero, lower part](https://andreashad04.github.io/herculaneum-stacks/?s=cass94snumero_lower) | 25 | 349 cm2 | 8.4 cm tall, up to 3.4 cm wide | rows of letters on layers 7 to 11, clearest on 8 and 11 |
-| [PHerc. 1756p](https://andreashad04.github.io/herculaneum-stacks/?s=PHerc1756p) | 49 | 325 cm2 | 3.7 cm tall, up to 3.6 cm wide | rows of clear letters on about half of the layers |
+## What I tried
 
-![One plane of the scan of PHerc. 1585p, plain and with the 75 layers drawn in](figures/section_1585p.jpg)
-
-*One plane of the scan of PHerc. 1585p (z = 5,200). Above as it is, below with every layer drawn in, neighbours in different colours.*
-
-![Four layers of cass94snumero laid flat, with rows of Greek letters](figures/cass94_layers.jpg)
-
-*Layers 8, 11, 23 and 39 of the upper part of cass94snumero.*
-
-## Check it against the other tracings
-
-Qual and Forrest have traced PHerc. 1756p too. **[Slide one tracing over the other](https://andreashad04.github.io/herculaneum-stacks/compare/)** on the same planes of the scan. Every fault is painted by one rule for all three, mine included.
-
-[![One plane of the scan with the sheets of sandwich-v5 on the left and the layers of this repository on the right, faults in colour](figures/compare_1756p.jpg)](https://andreashad04.github.io/herculaneum-stacks/compare/)
-
-*One plane of PHerc. 1756p, z = 2,776, the one closest to the average of all 24, with the numbers of this plane. Left of the line Qual's sheets, right of it the layers of this repository. Blue is papyrus that no sheet reaches, red is a skip, where a line jumps to another sheet, yellow a sheet that lies beside the papyrus.*
-
-| PHerc. 1756p, 24 planes of the scan | this repository | [Qual, sandwich-v5](https://dl.ash2txt.org/community-uploads/qual/PHerc1756p/sandwich-v5/) | [Forrest, max-sheets](https://dl.ash2txt.org/community-uploads/forrest/volcomp/PHerc1756p/segments/max-sheets-20261223/) | here, version 1.0 |
-|---|---|---|---|---|
-| papyrus that has a sheet within 0.075 mm, percent | **94.2** | 91.5 | 83.6 | 86.4 |
-| sheet that lies on papyrus, percent | **94.7** | 88.0 | 92.1 | 89.9 |
-| skips, cm of line per cm2 where a sheet jumps to another one | 0.75 | 1.39 | **0.33** | 0.79 |
-| Qual's sheets that stay on one sheet of the set, percent | 79 |  | 75 | 81 |
-| Forrest's sheets that stay on one sheet of the set, percent | 90 | 86 |  | 89 |
-| surface, cm2 | 334 | 386 | 289 | 301 |
-
-These layers leave 5.8 percent of the papyrus without a surface, Qual's sheets 8.5 and Forrest's 16.4. **Skips are the weak spot here.** Forrest's sheets have by far the fewest on this block. On cass94snumero it is 1.26 cm per cm2 here against 0.37 for Qual and 0.43 for Forrest, on PHerc. 1585p 0.94 here against 0.50 for Forrest. Version 1.1 reaches much more papyrus than version 1.0, but it skips nearly as often. That is what the next version is for.
-
-How skips are counted: two places of a sheet 0.4 mm apart are looked up in the public winding surface model v3, in the three crops where both lie deepest. If the model puts them on different sheets, the tracing has skipped between them. The layers here are built from the same model, so the test may be a little kind to them. The [comparison page](https://andreashad04.github.io/herculaneum-stacks/compare/) marks the skips in red and has [lists with the place of every one](https://andreashad04.github.io/herculaneum-stacks/compare/#skips) for all three tracings.
-
-The test is one small script with its planes of the scan. Run it on your own sheets, `python compare/compare.py PHerc1756p mine=path/to/my_sheets`, and send me a link: your set goes on the page with its numbers as they are. The sheets of Qual and Forrest can be checked straight from their public folders, the script carries them over from the earlier export of the scan they were traced on.
-
-**The writing agrees too.** The same ink model has read Qual's 52 sheets. 90 percent of their surface has a layer of this repository within 0.04 mm, and there the two ink maps agree (correlation 0.89). Of 27 cm2 of strong ink on Qual's sheets 1.8 cm2 lie on no layer here, of 28 cm2 here 0.6 cm2 lie on none of Qual's sheets.
-
-![The same letters read on a layer of this repository and on a sheet of sandwich-v5](figures/same_letters_1756p.jpg)
-
-*The same place of the papyrus on two tracings that were made apart from each other, read by the same ink model.*
-
-## What you can do with it
-
-- **Look around.** On the [page](https://andreashad04.github.io/herculaneum-stacks/) all layers of a piece lie side by side. The same spot is
-  at the same place in every panel, so the arrow keys flip through the layers. Turn the ink on and off, click a letter to get its place in the
-  scan and a link to that exact view, or type a scan coordinate and land on the layer there.
-- **Judge a surface yourself.** Zoom in and the papyrus comes at the full resolution of the scan, one pixel for every voxel, read exactly on the mesh. Follow
-  the fibres: where they all break off along a line, the layer has jumped to another sheet. Two switches paint the doubtful places and the clean parts.
-- **Open a layer in VC3D**, or in any tool that takes a published segment. Every folder in `SAMPLE/layers/` is a plain tifxyz on the public volume, in
-  full resolution coordinates.
-- **Run your own ink model** on surfaces that are already flat, and **train on the clean parts**, see [below](#clean-parts).
-- **Check a trace.** `python locate.py cass94snumero_upper my_segment` lists the layers a segment lies on, so you see if it changes sheet on the way.
-  `python locate.py cass94snumero_upper 5600 2700 2800` does the same for one point (z y x).
-
-## How it works
-
-The method is the one of [PHerc. 139](https://github.com/AndreasHad04/pherc139-unrolled), made for closed scrolls. A flat block needs two ideas more.
-
-- It is treated as a small piece out of the wall of an enormous roll, with the axis 80 cm away. Every layer of the block then is one turn of that roll, and
-  nothing else changes.
-- The papyrus of these blocks has split into thin strands, so one sheet often shows up twice, a tenth of a millimetre apart. The count has to allow that: a number that
-  comes twice costs little where the two strands lie close together, and much where a full sheet fits between them.
-
-1. **Winding phase.** The public winding surface model v3 runs on the scan in 192 voxel tiles. In every tile its phase is a whole number on each sheet,
-   but each tile starts counting anywhere.
-2. **One number for every sheet.** All tiles are tied into one count by minimum cuts over the whole graph. Short walks along the papyrus fibres in the scan itself
-   vote on which points belong to one sheet, and where a sheet has a hole its bend on both sides votes on how it goes on. A small net weighs these votes. It learned from sheets that Forrest traced on the other blocks, never on the block it is used for. Nobody traced a surface, set a seed or marked a point.
-3. **Laying flat.** The sheets are the level sets of that field. The points of one sheet are linked to their neighbours and laid into the plane as rigidly as
-   possible. Places stretched more than 1.5 times are cut out, and so is everything that runs through air. The sample holder is as bright as papyrus but has no fibres, so smooth surface near it is left out too.
-   In PHerc. 1756p every node then moves along the normal into the middle of its papyrus, and the rims grow on as far as the papyrus does. Where a sheet has split in two, or papyrus without a number lies
-   between two layers, that surface is kept as an extra piece on the same grid as the layer below it.
-4. **Ink.** The open ink model Studio (the winning model of PHerc. 211, code MIT, weights CC BY-NC 4.0) reads the written face of every layer. It never saw these scans.
+1. **Winding phase.** The public winding surface model v3 runs on the scan in tiles of 192 voxels. Inside a tile its phase is a whole number on every sheet, but every tile starts counting anywhere.
+2. **One number for every sheet.** A flat block is treated as a small piece out of the wall of an enormous roll, so what I made for closed scrolls runs on it. All tiles are tied into one count. Short walks along the papyrus fibres in the scan vote on which points belong to one sheet. In five of the seven blocks (PHerc. 1756p, PHerc. 1585p, cass94snumero, PHerc. 525 and PHerc. 1592p) a small net of mine votes too, on pairs of points across a hole. It learned from surfaces that Forrest published of the first three, and it never voted in a block it had learned from.
+3. **Laying flat.** The points of one sheet are linked to their neighbours and laid into the plane as rigidly as possible. Then come steps that take out air and the sample holder, let the rims grow on as far as the papyrus does, and cut a place out where it lies nearer to a neighbouring sheet.
+4. **Doubt marks.** They have two sources. The winding model reads every block once more, on tiles shifted by half a step and turned by half a turn, which no step before had used, and the mask says 255 where it puts a layer on another sheet. A test of the scan alone looks for places where a layer crosses a gap or runs through air, there the mask says 200. How well both work stands under [How I measured](#how-i-measured).
+5. **Ink.** The open ink model Studio reads every layer from the side that carries the marks. In some blocks that side changes from layer to layer, `layers.csv` names it. The model never saw these scans.
 
 The code follows under MIT in January.
 
-## How far to trust it
+## What came out
 
-- **Against sheets traced by somebody else.** No sheet of a block went into the count of that block. (The net that weighs the votes learned from Forrest's sheets on the other blocks.) Of the surface of these sheets (2 cm2 and more) that lies on our layers, this much stays on one layer: PHerc. 1756p 79 percent of Qual's and 90 percent of Forrest's, cass94snumero 80 and 79 percent, PHerc. 1585p 78 percent of Forrest's. The settings of the count
-  were chosen on PHerc. 1756p with Forrest's sheets as the judge, so take its numbers as the best case.
-- **Against the scan alone.** From points on the layers we followed the papyrus through the scan for 0.4 mm, without looking at any layer. Of the walks on clear papyrus (111,277, 22,179, 15,487, 35,769) 90, 88, 90 and 90 percent end on the layer
-  they started from (PHerc. 1756p, cass94snumero upper, lower, PHerc. 1585p), 6, 7, 5 and 6 percent end on another strand or sheet.
-- **Coverage.** 94 percent of the papyrus of PHerc. 1756p, 85 percent of the papyrus of cass94snumero, 89 percent of the papyrus of PHerc. 1585p has a layer within 0.075 mm, counted on 24 planes a block with the sample holder masked out.
-- **Doubtful places are marked.** Switch on "Doubtful places" on the page, or use the masks in `SAMPLE/doubt/`. Twelve signs (torn votes, walks that leave, bends, crowding and more) are weighed by a model that learned on one
-  block and is used on another. On cass94snumero it marks 12 and 16 percent of the surface, on PHerc. 1585p 17. In a marked place our layer and the sheet Forrest traced part about every second time (on PHerc. 1585p 38 times in 100), elsewhere 7 to 9 times in 100.
-  It misses more than half of the jumps, so an unmarked place is likely right, not certain.
-- **The fold of PHerc. 1756p** (planes 2,250 to 2,600, y 3,050 to 3,500, x 1,800 to 2,700). The count leaves whole sheets out there. Some of them are kept as extra pieces. The worst plane
-  of the test lies there, z = 2,424: 89 percent of its papyrus has a layer.
-- **Ink** is what a model sees. It is not a reading, it also marks some fibres and cracks.
-- **Skips.** A layer jumps to another sheet along 0.75 cm of line per cm2 on PHerc. 1756p, 0.94 on PHerc. 1585p and 1.26 on cass94snumero. The clean parts of PHerc. 1756p have 0.03.
-- **Numbers.** 193 layers, 3,037 cm2. 91 percent of the surface lies on papyrus.
+560 layers in 4,257 pieces, 9,906 cm2 together. Every piece is a flat mesh with an ink map and a mask. For the most part the lines follow the sheets.
 
-Found a jump? Open an issue with the place, the next version mends it.
+| block | layers | area | papyrus with a layer | clear faults found | what the ink model shows |
+|---|---|---|---|---|---|
+| [PHerc. 1585p](https://andreashad04.github.io/herculaneum-stacks/?s=PHerc1585p) | 86 | 1,824 cm2 | 96.7 percent | 21 in 4 places, 10 with a mark | rows of marks the size of letters on most layers, clearest on layers 65 to 88 |
+| [PHerc. 1592p](https://andreashad04.github.io/herculaneum-stacks/?s=PHerc1592p) | 106 | 2,781 cm2 | 94.2 percent | 15 in 4 places, 11 with a mark | rows of marks the size of letters between layers 8 and 31, clearest on 11, 27 and 31, dark patches further in |
+| [PHerc. 525](https://andreashad04.github.io/herculaneum-stacks/?s=PHerc0525) | 79 | 1,856 cm2 | 96.1 percent | 30 in 4 places, 25 with a mark | rows of slanted marks from layer 13 to 42, clearest on 15, 25, 31 and 40, single strokes further in |
+| [cass94snumero, upper part](https://andreashad04.github.io/herculaneum-stacks/?s=cass94snumero_upper) | 54 | 1,053 cm2 | 93.2 percent of the whole block | 9 in 2 places, 7 with a mark | rows of marks the size of letters on most layers |
+| [cass94snumero, lower part](https://andreashad04.github.io/herculaneum-stacks/?s=cass94snumero_lower) | 26 | 285 cm2 | 93.2 percent of the whole block | 10 in 2 places, 7 with a mark | rows of marks the size of letters on layers 1 to 14, only small pieces after that |
+| [PHerc. 1756p](https://andreashad04.github.io/herculaneum-stacks/?s=PHerc1756p) | 51 | 329 cm2 | 93.1 percent | 32 in 4 places, 25 with a mark | rows of marks the size of letters on most layers, large ones on 51 to 53 |
+| [PHerc. 1482p](https://andreashad04.github.io/herculaneum-stacks/?s=PHerc1482p) | 78 | 849 cm2 | 96.0 percent | 28 in 4 places, 13 with a mark | only dark bands along the fibres |
+| [PHerc. 608p](https://andreashad04.github.io/herculaneum-stacks/?s=PHerc0608p) | 80 | 930 cm2 | 95.7 percent | 16 in 4 places, 8 with a mark | only dark patches along the fibres |
 
-## Clean parts
+*Papyrus with a layer: a layer within 0.075 mm, counted on 24 planes a block, with most of the sample holder masked out. Clear faults: found in places of 5 x 2.5 mm, drawn by lot. With a mark: a doubt mark of this set lies within 0.25 mm.*
 
-Nearly every whole layer changes sheet somewhere. That hardly hurts when you look for text, and it spoils a surface or ink model that is trained on it. So the parts that hold in every
-check are cut out as segments of their own: **73 segments, 172 cm2**, up to 9.4 cm2 each. They pass two checks that know nothing of each other.
+[![Six layers of PHerc. 1585p laid flat](figures/p1585_layers.jpg)](https://andreashad04.github.io/herculaneum-stacks/)
 
-1. **The scan.** Walks along the papyrus pass there and at least four of five stay on the layer. The 40 percent of every block that the doubt model finds most doubtful are out as well (that model learned on another block).
-2. **Sheets traced by somebody else.** Forrest's sheets run along every one of these parts, and under 5 percent of their points over it lie on another sheet.
+*Six layers of PHerc. 1585p. Grey is the papyrus as the scan shows it, black is what the ink model puts out. Nothing is retouched. White holes are places without a layer.*
 
-| block | whole layers that a traced sheet leaves | parts after check 1 that one leaves (taken out) | clean parts | points of traced sheets on another sheet |
-|---|---|---|---|---|
-| PHerc. 1585p | 80 of 85 | 1 of 19 | **18**, 40 cm2 | 0.3 percent |
-| cass94snumero, upper part | 44 of 45 | 2 of 22 | **20**, 46 cm2 | 0.8 percent |
-| cass94snumero, lower part | 26 of 28 | 5 of 15 | **10**, 33 cm2 | 2.0 percent |
-| PHerc. 1756p | 45 of 50 | 0 of 25 | **25**, 54 cm2 | 0.3 percent |
+[![Four layers of PHerc. 525 laid flat](figures/p0525_layers.jpg)](https://andreashad04.github.io/herculaneum-stacks/)
 
-A layer that lies in several parts counts once for every connected part of 1 cm2 or more. The settings were chosen on PHerc. 1756p, the other rows show how they hold elsewhere. The parts have holes and ragged edges, because everything that no walk vouches for is out. This is the small share where everything agrees, it
-says little about the rest. On the page the switch "Clean parts" paints them green.
+*Four layers of PHerc. 525 with marks up to about 7 mm tall.*
 
-![Four layers of PHerc. 1756p, the clean parts green, the doubtful places orange](figures/trust_1756p.jpg)
+## Where it fails
 
-*Layers 20, 21, 48 and 49 of PHerc. 1756p. Green passes every check, orange is where the layer may be on the wrong sheet, the rest passed no check and failed none.*
+- **Jumps.** 65 of the 161 clear faults. A layer steps onto the next sheet and goes on as if nothing had happened. It happens most where sheets are pressed together or torn and there is no gap to hold on to. 47 of these 65 carry a doubt mark.
+- **No papyrus.** 46 times a layer runs through a gap or past the end of its sheet. 40 of the 46 carry a mark. In PHerc. 1592p some second pieces (41u, 41v, 42u) lie on mineral grains in a gap.
+- **Number changes.** 50 times the number changes along one sheet, mostly at a tear: the sheet ends there and goes on behind it under another number. 12 of these are in PHerc. 608p, which is pressed so hard that the scan hardly shows a gap. In PHerc. 1482p and in the upper part of cass94snumero some numbers are out of order from top to bottom. 19 of the 50 carry a mark.
+- **Second pieces.** A letter behind the number (33t, 33u) only says that a piece did not hang together with the largest one. Such pieces can lie on another sheet.
+- **Ink.** Ink of the next sheet can show through where two sheets touch. In PHerc. 1482p and PHerc. 608p the ink model shows nothing but bands and patches along the fibres, so there I do not know which side is written.
+- **Missing papyrus.** Most of it lies in folds and in places where sheets are pressed into one.
+- **The sample holder.** In the scan it is as bright as papyrus, and some layers had run on onto it at their rim. After the count I went through all layers and second pieces for it: 57 pieces lay on it and are out, five of them the main piece of a layer, 275 more were cut back to the papyrus, 34 cm2 together. Four numbers, layer 2 of PHerc. 1756p, 5 of PHerc. 608p, 105 of PHerc. 1592p and 26 of the lower part of cass94snumero, have only second pieces now. About 1 cm2 of the holder may still be in, in narrow strips.
+
+Every one of the 161 clear faults stands in [count/faults.csv](count/faults.csv) with its place in the scan. If you see another one, an issue with the coordinate helps.
+
+## How I measured
+
+- **Two looks that did not know of each other.** The seed (2313766402) was written down before the draw and no place was drawn again. Every place was cut into three pictures, 84 in all, enlarged, with the layers drawn in thinly, and every line was followed from end to end, 230 cm together. The first look has 103 faults in the count, the second one 104, both have 56, together 151. The marks of either look were closed with a hash (sha256 8ffc2674289c23a2 and 127a149cbe0fdeb1) before a doubt mark or a number of mine was laid beside them. What only one look had was gone through once more, 25 of 127 such marks did not hold or named a spot twice, and they are not counted. A script that looks for line ends where another number goes on found 10 number changes more, each one was checked in the scan. Places, marks and faults lie in [count/](count/).
+- **How many there are.** When two looks that do not know of each other find n1 and n2 faults and share m of them, there are about n1 x n2 / m. For jumps and stretches without papyrus that is 67 x 99 / 55, about 121. Of the number changes the first look found 36, the script 33, and 22 are in both, so there are about 54. Together about 175, with a standard error of 6, or 7.6 on 10 cm of line. That is a lower limit: what is hard to see is missed by both.
+- **The doubt marks against the count.** A mark counts when it lies within 0.25 mm of the fault on the same layer. That holds for 106 of 161, and for a place picked blindly on a line in 22 of 100 cases. But I had set the limits of the scan test on these places. On 8 more places, drawn later (seed 3751232776, sha256 fb17b99fc99c75e4) and gone through once, 25 of 40 faults carry a mark. The marks cover 14 percent of the whole surface.
+- **The winding model alone.** On its second reading 96.9 percent of the surface lies on its sheet and 3.1 percent on another one. The count shows how little that proves: its own marks lie at 24 of the 161 clear faults, a place picked blindly has one in 6 of 100 cases. Where the model takes two pressed sheets for one, it cannot see that a layer changes between them.
+- **Holder or papyrus.** Papyrus has fibres, the holder has none. Every piece was read in patches of 0.2 mm, every 0.4 mm, and a patch counts as holder when the bright half of its grey values is even, or when it lies on the ragged outer face where the published scan ends. All 369 pieces with such patches were looked at one by one, enlarged. 37 of them were papyrus or mineral and stayed as they were. Three of the 161 faults went out with the holder, `cut_out_since` in the list says which.
+- **Against surfaces of others.** Forrest and Qual have published surfaces of some of these blocks. Two places on one of their surfaces should lie on one layer here. That holds for 78 to 91 percent of the area, depending on the block (PHerc. 1585p 80, PHerc. 1592p 89, PHerc. 525 89, cass94snumero 86 and 90, PHerc. 1756p 78 and 91, PHerc. 1482p 84). The rest is a fault on one of the two sides. Of PHerc. 608p I know no other surfaces that follow single sheets.
+- **Pictures against meshes.** Every picture of the release was laid beside the scan, read at the nodes of its mesh. 560 of 560 layers and 3,696 of 3,696 second pieces fit best where they lie, one scrap is too small to test.
+
+## What did not work
+
+- **The scan test that helped on rolled scrolls.** It measures how far each step of a mesh goes across the layers of the scan. In these blocks the direction of the layers is too noisy for it. With a limit of 6 voxels, about half a sheet, it saw 7 of the 65 jumps and raised 1,421 alarms where no fault had been found. With 10 voxels it saw 1.
+- **Cutting the sheets at the finds of the other scan test.** Where the gap lies above a layer and a few voxels further on below it, the layer has crossed it. On trial I cut the sheets there and where they run through air. On the 8 more places that took out 13 of 40 faults: 3 of 7 jumps, 10 of 20 stretches without papyrus, none of the 13 number changes. It cost 2.9 percent of the area. Of 42 finds drawn by lot where nothing had been marked before, 28 were right, the others hit good papyrus or could not be told. So the sheets stay whole and the finds only stand in the masks.
+- **Pulling every node onto the sheet that the winding model sees.** By the model's own count the jumps in cass94snumero fell from 0.21 to 0.06 cm of line per cm2. The scan said the opposite: at 100 places where the two versions part, the new surface ran through the darker gap at 67, the old one at 19.
+- **Moving every node to the middle of its sheet at the end.** In cass94snumero it put a little more of the surface onto papyrus (90.7 in place of 90.3 percent) and made more jumps by the count of the winding model (0.30 in place of 0.25 cm per cm2).
+
+## Next step
+
+Joining the numbers across a tear. Where a sheet ends and goes on behind the tear at the same height and in the same direction under another number, the two can be made one. A script finds 33 of the 50 number changes in the count, so most of them can be found without a look. But one number that moves takes all sheets behind that tear with it, so a block needs a new count and a new look after it. That is not in this version.
+
+## Thanks
+
+- **Forrest** published surfaces of six of these blocks and **Qual** of two ([Forrest](https://dl.ash2txt.org/community-uploads/forrest/), [Qual](https://dl.ash2txt.org/community-uploads/)). Laid over my layers on the same planes they showed me many places where mine jump, and Forrest's surfaces taught the small net of step 2. They are a good second look at any sheet you want to build on. [Here you can slide one set over the other](https://andreashad04.github.io/herculaneum-stacks/compare/).
+- **Qual** pointed at the jumps in version 1.1. That is why the blocks were read a second time for the doubt marks of this version and its faults were counted.
+- **EconLearn** laid evenly spaced surfaces through PHerc. 1482p and PHerc. 608p ([repository](https://github.com/EconLearn/pherc-fragment-surfaces)) and asked about one dark mark in PHerc. 1482p. It lies on one sheet, layer 49, and is 4 mm wide ([picture](figures/mark_1482p.jpg)). It stands alone there, its strokes run along the fibres, and the same layer has more dark patches without any shape. So I would not call it writing.
+
+## Use it
+
+- **Browser.** On the [page](https://andreashad04.github.io/herculaneum-stacks/) all layers of a block lie side by side, the same spot at the same place in every panel, and the arrow keys flip through them. A click gives the place in the scan with a link to that exact view.
+- **One block.** `python get.py` lists the blocks with their size, `python get.py PHerc1756p` fetches one, checks it and unpacks it here. It needs nothing but Python. Every folder in `SAMPLE/layers/` is a plain tifxyz in full resolution voxels of the public volume.
+- **VC3D.** `python get.py SAMPLE --vc3d`, then open `SAMPLE.vcproj`. Every layer is there by its number, on the public scan. Tested with the VC3D build of 24 November.
+- **Training.** The masks in `SAMPLE/winding/` say where the winding model or the scan test doubts a layer. They miss most of the wrong numbers, and some of them lie on good papyrus.
+- **Your own trace.** `python locate.py PHerc1756p my_segment` lists the layers a segment lies on. `python compare/compare.py PHerc1756p mine=path/to/my_sheets` counts on planes of the scan how much of the papyrus a set of surfaces reaches.
 
 ## Files
 
+The repository holds the tables and the scripts. The sheets lie in the [release](https://github.com/AndreasHad04/herculaneum-stacks/releases/latest), one archive a block.
+
 | path | content |
 |---|---|
-| `SAMPLE/layers/SAMPLE_l001` ... | one tifxyz a layer, a node every 16 voxels of the public volume, every 8 in PHerc. 1756p. The writing of a layer faces the next higher number |
-| `SAMPLE/second_layers/` | smaller pieces where a second sheet carries the number of a layer. In PHerc. 1756p the names that end in s to w are the extra pieces between two layers: the other leaf of a split sheet, or a sheet the count has left out |
-| `SAMPLE/pictures/` | every layer as one picture, papyrus with the ink over it, 32.6 um a pixel |
-| `SAMPLE/ink/` | the ink map alone, same size |
-| `SAMPLE/layers.csv` | area and height of every layer |
-| `SAMPLE/clean/` | the clean parts as segments of their own (tifxyz `SAMPLE_l017_clean1` ...), and `clean.csv` with the checks of every one |
-| `SAMPLE/doubt/` | one mask a layer, a pixel for every mesh node, white where the layer may be wrong |
-| `SAMPLE/facts.json` | the measurements of this README |
-| `PHerc1756p/from_v1.csv` | the new number of every layer of version 1.0. The count looks across holes now and found three sheets it had left out |
-| `compare/` | the test above: one script and the planes of the scan it runs on |
-| `locate.py` | which layers a point or a segment lies on |
+| `SAMPLE/layers/SAMPLE_l001` ... | one tifxyz a layer, a node every 8 voxels of the public volume |
+| `SAMPLE/second_layers/` | pieces that do not hang together with the largest part of a layer, or a second sheet with the same number. A node every 8 voxels, in some pieces every 4, `meta.json` says which |
+| `SAMPLE/winding/`, `SAMPLE/winding.json` | the doubt marks, a pixel for every second node of the mesh. 255 is on another sheet by the winding model, 200 is doubted by the scan test, 120 could not be judged by the model. The same as shares for every layer |
+| `SAMPLE/pictures/`, `SAMPLE/ink/` | every piece as a picture, papyrus with the ink over it, and the ink alone, 32.6 um a pixel. Scraps under 2 mm2 are too small for the ink model, their ink picture is empty |
+| `SAMPLE/layers.csv`, `SAMPLE/facts.json` | area, height and side of every layer, and the numbers of this page |
+| `SAMPLE_vc3d.zip` (release) | the same layers as a VC3D project, one file to open |
+| `blocks.json` | size and sha256 of every archive |
+| `SAMPLE/from_v11.csv` | the new number of every layer of version 1.1, for the blocks that were in it |
+| `count/` | the count of faults: how it was done, the places, the marks of both looks, and the lists of the clear faults with coordinates |
+| `compare/`, `locate.py` | the two scripts above and the planes of the scan they need |
 
-Everything in one go: [version 1.1](https://github.com/AndreasHad04/herculaneum-stacks/releases/tag/v1.1) holds the archive of PHerc. 1756p and the clean parts of all blocks, [version 1.0](https://github.com/AndreasHad04/herculaneum-stacks/releases/tag/v1.0) the other two blocks, which have not changed, and the films in 4K.
+## New since version 1.1
+
+Four more blocks, ink on every piece, new doubt marks in place of the learned ones, VC3D projects, and new layer numbers (`from_v11.csv`). The meshes of version 1.1 stay under their tag.
+
+Two things in my entries of 24 December were wrong. They said that none of the sheets traced by others went into the count. In fact a small net of mine votes where the count has to cross a hole, and it had learned from surfaces that Forrest published. And they said that 0.2 percent of PHerc. 1756p is drawn twice, with numbers of the same kind for the sheets of two others. That test only counts surfaces closer than 0.05 mm. It cannot tell two sheets pressed together from one sheet drawn twice, so I took those numbers back.
 
 ## Licence and credits
 
-Scripts: MIT. Meshes, ink maps and pictures: CC BY-NC 4.0, because they come from the scans of the Vesuvius Challenge.
-Scans: Vesuvius Challenge and EduceLab. Winding surface model v3: Sean Johnson and the Vesuvius Challenge team. Studio ink model: Priyank Aranke.
-The public sheets of Qual and Forrest served as a check of the block they lie in. The net that weighs the votes learned from Forrest's sheets on the other blocks. The comparison page shows them as lines. The page uses OpenSeadragon.
+Scripts: MIT. Meshes, masks, ink maps and pictures: CC BY-NC 4.0, because they come from the scans of the Vesuvius Challenge.
+Scans: Vesuvius Challenge and EduceLab. Winding surface model v3: Sean Johnson and the Vesuvius Challenge team. Studio ink model: Priyank Aranke (code MIT, weights CC BY-NC 4.0). The page uses OpenSeadragon.

@@ -1,0 +1,1494 @@
+{
+"1": {
+"when": "21:53:18",
+"marks": [
+{
+"x": 370,
+"y": 1000,
+"layer": "23",
+"kind": "jump",
+"sure": 1,
+"note": ""
+},
+{
+"x": 650,
+"y": 482,
+"layer": "35",
+"kind": "strand",
+"sure": 2,
+"note": "starts on the strand of 34"
+},
+{
+"x": 1390,
+"y": 455,
+"layer": "34",
+"kind": "strand",
+"sure": 2,
+"note": "goes on where 35 lay"
+},
+{
+"x": 1175,
+"y": 66,
+"layer": "42",
+"kind": "jump",
+"sure": 2,
+"note": ""
+},
+{
+"x": 1520,
+"y": 368,
+"layer": "36",
+"kind": "jump",
+"sure": 2,
+"note": "through the gap"
+},
+{
+"x": 935,
+"y": 535,
+"layer": "32t",
+"kind": "strand",
+"sure": 2,
+"note": "on the strand of 33"
+},
+{
+"x": 1470,
+"y": 584,
+"layer": "31",
+"kind": "air",
+"sure": 1,
+"note": ""
+},
+{
+"x": 1165,
+"y": 682,
+"layer": "29",
+"kind": "jump",
+"sure": 2,
+"note": ""
+},
+{
+"x": 1340,
+"y": 930,
+"layer": "23s",
+"kind": "strand",
+"sure": 1,
+"note": "on the strand of 24"
+},
+{
+"x": 2235,
+"y": 383,
+"layer": "33w",
+"kind": "strand",
+"sure": 2,
+"note": "on the strand of 35"
+},
+{
+"x": 2400,
+"y": 379,
+"layer": "34",
+"kind": "strand",
+"sure": 1,
+"note": "after the break on another strand"
+},
+{
+"x": 1750,
+"y": 613,
+"layer": "30",
+"kind": "air",
+"sure": 1,
+"note": ""
+},
+{
+"x": 1590,
+"y": 872,
+"layer": "26",
+"kind": "jump",
+"sure": 2,
+"note": ""
+},
+{
+"x": 1500,
+"y": 921,
+"layer": "24",
+"kind": "air",
+"sure": 2,
+"note": "in the thin gap"
+}
+]
+},
+"2": {
+"when": "21:53:18",
+"marks": [
+{
+"x": 145,
+"y": 85,
+"layer": "9",
+"kind": "jump",
+"sure": 2,
+"note": ""
+},
+{
+"x": 1015,
+"y": 95,
+"layer": "26",
+"kind": "jump",
+"sure": 2,
+"note": ""
+},
+{
+"x": 1150,
+"y": 190,
+"layer": "26s",
+"kind": "air",
+"sure": 2,
+"note": ""
+},
+{
+"x": 866,
+"y": 115,
+"layer": "22",
+"kind": "jump",
+"sure": 2,
+"note": ""
+},
+{
+"x": 1440,
+"y": 650,
+"layer": "15",
+"kind": "jump",
+"sure": 1,
+"note": ""
+},
+{
+"x": 1190,
+"y": 993,
+"layer": "7",
+"kind": "air",
+"sure": 1,
+"note": ""
+},
+{
+"x": 1820,
+"y": 178,
+"layer": "30",
+"kind": "air",
+"sure": 1,
+"note": ""
+},
+{
+"x": 2100,
+"y": 562,
+"layer": "14t",
+"kind": "strand",
+"sure": 2,
+"note": "goes on where 17 lay"
+},
+{
+"x": 1810,
+"y": 647,
+"layer": "14",
+"kind": "strand",
+"sure": 2,
+"note": "goes on where 15 lay"
+},
+{
+"x": 1705,
+"y": 706,
+"layer": "13",
+"kind": "jump",
+"sure": 1,
+"note": ""
+},
+{
+"x": 1940,
+"y": 765,
+"layer": "10",
+"kind": "strand",
+"sure": 1,
+"note": "goes on where 11 lay"
+},
+{
+"x": 1945,
+"y": 862,
+"layer": "8",
+"kind": "air",
+"sure": 1,
+"note": ""
+},
+{
+"x": 2165,
+"y": 906,
+"layer": "7",
+"kind": "jump",
+"sure": 2,
+"note": ""
+},
+{
+"x": 200,
+"y": 1150,
+"layer": "2",
+"kind": "air",
+"sure": 2,
+"note": "on the holder and not on papyrus"
+}
+]
+},
+"3": {
+"when": "21:54:36",
+"marks": [
+{
+"x": 960,
+"y": 236,
+"layer": "47",
+"kind": "jump",
+"sure": 2,
+"note": "through the hole to other strands"
+},
+{
+"x": 1115,
+"y": 272,
+"layer": "45",
+"kind": "jump",
+"sure": 1,
+"note": ""
+},
+{
+"x": 2085,
+"y": 32,
+"layer": "43",
+"kind": "air",
+"sure": 1,
+"note": "past the end of the strand"
+}
+]
+},
+"4": {
+"when": "21:55:59",
+"marks": [
+{
+"x": 275,
+"y": 826,
+"layer": "43b",
+"kind": "strand",
+"sure": 2,
+"note": "goes on where 44 lay"
+},
+{
+"x": 325,
+"y": 1113,
+"layer": "33w",
+"kind": "strand",
+"sure": 2,
+"note": "on the strand of 37"
+},
+{
+"x": 990,
+"y": 1130,
+"layer": "36",
+"kind": "air",
+"sure": 2,
+"note": ""
+},
+{
+"x": 1231,
+"y": 430,
+"layer": "54",
+"kind": "air",
+"sure": 2,
+"note": "past the end of the strand"
+},
+{
+"x": 1451,
+"y": 490,
+"layer": "53",
+"kind": "air",
+"sure": 2,
+"note": "in the wall of the holder"
+}
+]
+},
+"5": {
+"when": "21:58:09",
+"marks": [
+{
+"x": 760,
+"y": 149,
+"layer": "36b",
+"kind": "air",
+"sure": 1,
+"note": ""
+},
+{
+"x": 710,
+"y": 238,
+"layer": "35",
+"kind": "air",
+"sure": 2,
+"note": ""
+},
+{
+"x": 430,
+"y": 764,
+"layer": "25y",
+"kind": "air",
+"sure": 1,
+"note": ""
+},
+{
+"x": 330,
+"y": 1076,
+"layer": "21s",
+"kind": "air",
+"sure": 2,
+"note": ""
+},
+{
+"x": 1640,
+"y": 190,
+"layer": "36",
+"kind": "jump",
+"sure": 2,
+"note": ""
+},
+{
+"x": 1660,
+"y": 229,
+"layer": "35",
+"kind": "strand",
+"sure": 1,
+"note": "on the strand 36 has left"
+},
+{
+"x": 1295,
+"y": 625,
+"layer": "28b",
+"kind": "jump",
+"sure": 2,
+"note": ""
+},
+{
+"x": 1890,
+"y": 888,
+"layer": "23",
+"kind": "jump",
+"sure": 1,
+"note": ""
+}
+]
+},
+"6": {
+"when": "21:58:09",
+"marks": [
+{
+"x": 185,
+"y": 790,
+"layer": "6",
+"kind": "jump",
+"sure": 2,
+"note": ""
+},
+{
+"x": 390,
+"y": 965,
+"layer": "4b",
+"kind": "jump",
+"sure": 1,
+"note": ""
+},
+{
+"x": 1225,
+"y": 333,
+"layer": "12g",
+"kind": "jump",
+"sure": 2,
+"note": "runs in steps across the strands"
+},
+{
+"x": 1270,
+"y": 385,
+"layer": "12g",
+"kind": "jump",
+"sure": 2,
+"note": ""
+},
+{
+"x": 1230,
+"y": 424,
+"layer": "12k",
+"kind": "jump",
+"sure": 2,
+"note": ""
+},
+{
+"x": 1072,
+"y": 595,
+"layer": "12b",
+"kind": "jump",
+"sure": 2,
+"note": "through a hole"
+},
+{
+"x": 1615,
+"y": 660,
+"layer": "10b",
+"kind": "air",
+"sure": 1,
+"note": ""
+},
+{
+"x": 2335,
+"y": 540,
+"layer": "8b",
+"kind": "jump",
+"sure": 2,
+"note": "runs across the ends of the strands"
+},
+{
+"x": 2085,
+"y": 88,
+"layer": "6v",
+"kind": "jump",
+"sure": 1,
+"note": ""
+},
+{
+"x": 1335,
+"y": 155,
+"layer": "10y",
+"kind": "jump",
+"sure": 2,
+"note": ""
+},
+{
+"x": 1338,
+"y": 945,
+"layer": "5t",
+"kind": "strand",
+"sure": 2,
+"note": "on the strand of 6"
+},
+{
+"x": 1955,
+"y": 885,
+"layer": "5b",
+"kind": "air",
+"sure": 2,
+"note": "in the wall of the holder"
+}
+]
+},
+"7": {
+"when": "22:01:59",
+"marks": [
+{
+"x": 2238,
+"y": 408,
+"layer": "83v",
+"kind": "strand",
+"sure": 2,
+"note": "goes on where 84 lay"
+}
+]
+},
+"8": {
+"when": "22:01:59",
+"marks": [
+{
+"x": 1095,
+"y": 153,
+"layer": "56",
+"kind": "jump",
+"sure": 1,
+"note": ""
+},
+{
+"x": 695,
+"y": 280,
+"layer": "55b",
+"kind": "jump",
+"sure": 1,
+"note": ""
+}
+]
+},
+"9": {
+"when": "22:03:30",
+"marks": [
+{
+"x": 305,
+"y": 40,
+"layer": "23",
+"kind": "air",
+"sure": 2,
+"note": ""
+},
+{
+"x": 410,
+"y": 163,
+"layer": "19",
+"kind": "jump",
+"sure": 2,
+"note": ""
+},
+{
+"x": 235,
+"y": 415,
+"layer": "13",
+"kind": "jump",
+"sure": 1,
+"note": ""
+},
+{
+"x": 155,
+"y": 490,
+"layer": "12b",
+"kind": "air",
+"sure": 1,
+"note": ""
+},
+{
+"x": 1120,
+"y": 174,
+"layer": "17",
+"kind": "air",
+"sure": 1,
+"note": ""
+},
+{
+"x": 1205,
+"y": 174,
+"layer": "18",
+"kind": "strand",
+"sure": 1,
+"note": "goes on where 17 lay"
+},
+{
+"x": 1310,
+"y": 216,
+"layer": "17",
+"kind": "strand",
+"sure": 1,
+"note": "goes on where 16 lay"
+},
+{
+"x": 1620,
+"y": 620,
+"layer": "8",
+"kind": "air",
+"sure": 2,
+"note": ""
+},
+{
+"x": 2120,
+"y": 118,
+"layer": "21",
+"kind": "jump",
+"sure": 2,
+"note": ""
+},
+{
+"x": 1860,
+"y": 247,
+"layer": "18",
+"kind": "jump",
+"sure": 2,
+"note": ""
+},
+{
+"x": 2030,
+"y": 246,
+"layer": "18",
+"kind": "jump",
+"sure": 1,
+"note": ""
+},
+{
+"x": 2035,
+"y": 302,
+"layer": "17",
+"kind": "air",
+"sure": 2,
+"note": ""
+},
+{
+"x": 1765,
+"y": 600,
+"layer": "9",
+"kind": "air",
+"sure": 2,
+"note": ""
+}
+]
+},
+"10": {
+"when": "22:03:30",
+"marks": [
+{
+"x": 435,
+"y": 780,
+"layer": "45",
+"kind": "air",
+"sure": 2,
+"note": ""
+},
+{
+"x": 695,
+"y": 645,
+"layer": "43",
+"kind": "air",
+"sure": 2,
+"note": "between two strands"
+},
+{
+"x": 1200,
+"y": 174,
+"layer": "48",
+"kind": "air",
+"sure": 2,
+"note": ""
+},
+{
+"x": 875,
+"y": 987,
+"layer": "33",
+"kind": "strand",
+"sure": 2,
+"note": "goes on where 34 lay"
+},
+{
+"x": 1115,
+"y": 1171,
+"layer": "31",
+"kind": "air",
+"sure": 2,
+"note": ""
+},
+{
+"x": 2200,
+"y": 128,
+"layer": "47",
+"kind": "air",
+"sure": 1,
+"note": ""
+}
+]
+},
+"11": {
+"when": "22:05:13",
+"marks": [
+{
+"x": 240,
+"y": 81,
+"layer": "42",
+"kind": "air",
+"sure": 2,
+"note": ""
+},
+{
+"x": 785,
+"y": 194,
+"layer": "40",
+"kind": "air",
+"sure": 2,
+"note": ""
+},
+{
+"x": 355,
+"y": 564,
+"layer": "30",
+"kind": "air",
+"sure": 2,
+"note": ""
+},
+{
+"x": 350,
+"y": 525,
+"layer": "32",
+"kind": "strand",
+"sure": 2,
+"note": "goes on where 30 lay"
+},
+{
+"x": 1960,
+"y": 115,
+"layer": "41t",
+"kind": "strand",
+"sure": 2,
+"note": "goes on where 42 lay"
+},
+{
+"x": 2185,
+"y": 560,
+"layer": "35",
+"kind": "jump",
+"sure": 1,
+"note": ""
+},
+{
+"x": 2160,
+"y": 730,
+"layer": "31",
+"kind": "strand",
+"sure": 2,
+"note": "goes on where 30 lay"
+},
+{
+"x": 2365,
+"y": 795,
+"layer": "31",
+"kind": "jump",
+"sure": 2,
+"note": ""
+},
+{
+"x": 2378,
+"y": 943,
+"layer": "28",
+"kind": "jump",
+"sure": 2,
+"note": ""
+}
+]
+},
+"12": {
+"when": "22:05:13",
+"marks": [
+{
+"x": 2000,
+"y": 421,
+"layer": "51",
+"kind": "air",
+"sure": 1,
+"note": ""
+},
+{
+"x": 2050,
+"y": 458,
+"layer": "50",
+"kind": "jump",
+"sure": 2,
+"note": ""
+},
+{
+"x": 860,
+"y": 1143,
+"layer": "40",
+"kind": "air",
+"sure": 2,
+"note": "before the strand begins"
+}
+]
+},
+"13": {
+"when": "22:06:51",
+"marks": [
+{
+"x": 500,
+"y": 730,
+"layer": "25",
+"kind": "air",
+"sure": 2,
+"note": ""
+},
+{
+"x": 404,
+"y": 775,
+"layer": "27",
+"kind": "air",
+"sure": 1,
+"note": ""
+},
+{
+"x": 655,
+"y": 655,
+"layer": "24",
+"kind": "air",
+"sure": 2,
+"note": ""
+},
+{
+"x": 1370,
+"y": 835,
+"layer": "21",
+"kind": "air",
+"sure": 2,
+"note": "cuts the corner of a bend"
+},
+{
+"x": 1110,
+"y": 818,
+"layer": "21",
+"kind": "air",
+"sure": 1,
+"note": ""
+}
+]
+},
+"14": {
+"when": "22:06:51",
+"marks": [
+{
+"x": 1700,
+"y": 318,
+"layer": "54",
+"kind": "air",
+"sure": 2,
+"note": ""
+},
+{
+"x": 2205,
+"y": 960,
+"layer": "40",
+"kind": "strand",
+"sure": 2,
+"note": "goes on where 41b lay"
+},
+{
+"x": 1930,
+"y": 1036,
+"layer": "39",
+"kind": "jump",
+"sure": 2,
+"note": ""
+}
+]
+},
+"15": {
+"when": "22:08:18",
+"marks": [
+{
+"x": 110,
+"y": 110,
+"layer": "44",
+"kind": "air",
+"sure": 2,
+"note": ""
+},
+{
+"x": 590,
+"y": 350,
+"layer": "41v",
+"kind": "strand",
+"sure": 2,
+"note": "goes on where 42 lay"
+},
+{
+"x": 525,
+"y": 903,
+"layer": "27",
+"kind": "air",
+"sure": 1,
+"note": ""
+},
+{
+"x": 1060,
+"y": 213,
+"layer": "44",
+"kind": "air",
+"sure": 1,
+"note": ""
+},
+{
+"x": 1830,
+"y": 198,
+"layer": "44s",
+"kind": "strand",
+"sure": 2,
+"note": "goes on where 45 lay"
+},
+{
+"x": 2072,
+"y": 253,
+"layer": "45",
+"kind": "strand",
+"sure": 1,
+"note": ""
+},
+{
+"x": 1868,
+"y": 438,
+"layer": "41",
+"kind": "jump",
+"sure": 2,
+"note": ""
+},
+{
+"x": 2072,
+"y": 440,
+"layer": "41",
+"kind": "jump",
+"sure": 2,
+"note": ""
+}
+]
+},
+"16": {
+"when": "22:08:18",
+"marks": [
+{
+"x": 600,
+"y": 303,
+"layer": "65c",
+"kind": "air",
+"sure": 2,
+"note": "in the wall of the holder"
+},
+{
+"x": 880,
+"y": 372,
+"layer": "64b",
+"kind": "air",
+"sure": 2,
+"note": "in the wall of the holder"
+},
+{
+"x": 718,
+"y": 548,
+"layer": "62b",
+"kind": "jump",
+"sure": 2,
+"note": ""
+},
+{
+"x": 790,
+"y": 512,
+"layer": "62b",
+"kind": "jump",
+"sure": 1,
+"note": ""
+},
+{
+"x": 368,
+"y": 760,
+"layer": "59b",
+"kind": "strand",
+"sure": 2,
+"note": "number out of order with 58"
+},
+{
+"x": 398,
+"y": 866,
+"layer": "57b",
+"kind": "strand",
+"sure": 2,
+"note": "number out of order with 56"
+},
+{
+"x": 398,
+"y": 923,
+"layer": "10u",
+"kind": "strand",
+"sure": 2,
+"note": "number 10 between 52 and 57"
+},
+{
+"x": 398,
+"y": 978,
+"layer": "10b",
+"kind": "strand",
+"sure": 2,
+"note": "number 10 between 52 and 57"
+}
+]
+},
+"17": {
+"when": "22:10:00",
+"marks": [
+{
+"x": 45,
+"y": 1026,
+"layer": "76e",
+"kind": "jump",
+"sure": 2,
+"note": ""
+},
+{
+"x": 1138,
+"y": 867,
+"layer": "75h",
+"kind": "jump",
+"sure": 1,
+"note": ""
+}
+]
+},
+"18": {
+"when": "22:10:00",
+"marks": [
+{
+"x": 598,
+"y": 385,
+"layer": "29",
+"kind": "strand",
+"sure": 2,
+"note": "between two ends of 31b"
+},
+{
+"x": 500,
+"y": 737,
+"layer": "21",
+"kind": "strand",
+"sure": 2,
+"note": "goes on where 20b lay"
+},
+{
+"x": 951,
+"y": 627,
+"layer": "22u",
+"kind": "strand",
+"sure": 2,
+"note": "between two ends of 23"
+},
+{
+"x": 1194,
+"y": 869,
+"layer": "16u",
+"kind": "strand",
+"sure": 2,
+"note": "goes on where 18 lay"
+},
+{
+"x": 1619,
+"y": 927,
+"layer": "17",
+"kind": "strand",
+"sure": 2,
+"note": "goes on where 16u lay"
+},
+{
+"x": 2215,
+"y": 1017,
+"layer": "16u",
+"kind": "strand",
+"sure": 2,
+"note": "goes on where 17 lay"
+},
+{
+"x": 1850,
+"y": 417,
+"layer": "28",
+"kind": "strand",
+"sure": 2,
+"note": "goes on where 27t lay"
+}
+]
+},
+"19": {
+"when": "22:10:40",
+"marks": [
+{
+"x": 183,
+"y": 216,
+"layer": "55u",
+"kind": "strand",
+"sure": 2,
+"note": "between two ends of 56"
+},
+{
+"x": 638,
+"y": 225,
+"layer": "55u",
+"kind": "strand",
+"sure": 2,
+"note": "goes on where 56 lay"
+},
+{
+"x": 775,
+"y": 68,
+"layer": "58u",
+"kind": "strand",
+"sure": 2,
+"note": "goes on where 59t lay"
+},
+{
+"x": 1313,
+"y": 315,
+"layer": "52q",
+"kind": "strand",
+"sure": 2,
+"note": "goes on where 54 lay"
+},
+{
+"x": 650,
+"y": 484,
+"layer": "50t",
+"kind": "strand",
+"sure": 2,
+"note": "goes on where 48t lay"
+},
+{
+"x": 995,
+"y": 664,
+"layer": "43t",
+"kind": "strand",
+"sure": 2,
+"note": "between two ends of 45t"
+},
+{
+"x": 1985,
+"y": 698,
+"layer": "42t",
+"kind": "strand",
+"sure": 2,
+"note": "goes on where 43 lay"
+},
+{
+"x": 1203,
+"y": 1160,
+"layer": "30",
+"kind": "jump",
+"sure": 1,
+"note": ""
+}
+]
+},
+"20": {
+"when": "22:10:40",
+"marks": [
+{
+"x": 1240,
+"y": 130,
+"layer": "63b",
+"kind": "jump",
+"sure": 1,
+"note": ""
+},
+{
+"x": 1320,
+"y": 171,
+"layer": "62s",
+"kind": "air",
+"sure": 2,
+"note": ""
+},
+{
+"x": 1985,
+"y": 1068,
+"layer": "47",
+"kind": "jump",
+"sure": 2,
+"note": ""
+},
+{
+"x": 2325,
+"y": 1044,
+"layer": "47",
+"kind": "jump",
+"sure": 2,
+"note": ""
+},
+{
+"x": 2145,
+"y": 1087,
+"layer": "46s",
+"kind": "strand",
+"sure": 2,
+"note": "on the strand 47 has left"
+}
+]
+},
+"21": {
+"when": "22:11:37",
+"marks": [
+{
+"x": 2015,
+"y": 95,
+"layer": "27",
+"kind": "strand",
+"sure": 2,
+"note": "goes on where 26s lay"
+},
+{
+"x": 1450,
+"y": 900,
+"layer": "11",
+"kind": "jump",
+"sure": 1,
+"note": "onto the strand of 10s"
+},
+{
+"x": 2190,
+"y": 819,
+"layer": "14",
+"kind": "jump",
+"sure": 2,
+"note": ""
+},
+{
+"x": 390,
+"y": 181,
+"layer": "26",
+"kind": "air",
+"sure": 1,
+"note": ""
+}
+]
+},
+"22": {
+"when": "22:11:37",
+"marks": [
+{
+"x": 262,
+"y": 177,
+"layer": "55",
+"kind": "strand",
+"sure": 2,
+"note": "goes on where 56 lay"
+},
+{
+"x": 1178,
+"y": 552,
+"layer": "48",
+"kind": "jump",
+"sure": 2,
+"note": ""
+},
+{
+"x": 1385,
+"y": 557,
+"layer": "48",
+"kind": "jump",
+"sure": 2,
+"note": ""
+},
+{
+"x": 1815,
+"y": 88,
+"layer": "54",
+"kind": "strand",
+"sure": 2,
+"note": "goes on where 55 lay"
+}
+]
+},
+"23": {
+"when": "22:12:36",
+"marks": [
+{
+"x": 1625,
+"y": 355,
+"layer": "18",
+"kind": "jump",
+"sure": 1,
+"note": ""
+}
+]
+},
+"24": {
+"when": "22:12:36",
+"marks": [
+{
+"x": 420,
+"y": 589,
+"layer": "48",
+"kind": "jump",
+"sure": 2,
+"note": "through the gap"
+},
+{
+"x": 250,
+"y": 652,
+"layer": "47",
+"kind": "air",
+"sure": 2,
+"note": ""
+},
+{
+"x": 1385,
+"y": 471,
+"layer": "48s",
+"kind": "air",
+"sure": 2,
+"note": ""
+},
+{
+"x": 1335,
+"y": 541,
+"layer": "48",
+"kind": "jump",
+"sure": 2,
+"note": ""
+},
+{
+"x": 1455,
+"y": 540,
+"layer": "48",
+"kind": "jump",
+"sure": 1,
+"note": ""
+},
+{
+"x": 2415,
+"y": 1025,
+"layer": "41u",
+"kind": "air",
+"sure": 2,
+"note": ""
+}
+]
+},
+"25": {
+"when": "22:13:39",
+"marks": [
+{
+"x": 320,
+"y": 306,
+"layer": "29",
+"kind": "air",
+"sure": 1,
+"note": ""
+},
+{
+"x": 235,
+"y": 925,
+"layer": "18",
+"kind": "jump",
+"sure": 1,
+"note": ""
+},
+{
+"x": 835,
+"y": 110,
+"layer": "35",
+"kind": "air",
+"sure": 2,
+"note": "before the strand begins"
+},
+{
+"x": 568,
+"y": 970,
+"layer": "19b",
+"kind": "strand",
+"sure": 2,
+"note": "goes on where 18 lay"
+},
+{
+"x": 2350,
+"y": 698,
+"layer": "24",
+"kind": "jump",
+"sure": 2,
+"note": ""
+}
+]
+},
+"26": {
+"when": "22:13:39",
+"marks": [
+{
+"x": 1070,
+"y": 91,
+"layer": "7",
+"kind": "air",
+"sure": 2,
+"note": ""
+}
+]
+},
+"27": {
+"when": "22:14:19",
+"marks": [
+{
+"x": 425,
+"y": 980,
+"layer": "13",
+"kind": "jump",
+"sure": 1,
+"note": ""
+},
+{
+"x": 415,
+"y": 1067,
+"layer": "12",
+"kind": "jump",
+"sure": 2,
+"note": ""
+},
+{
+"x": 1185,
+"y": 451,
+"layer": "21",
+"kind": "jump",
+"sure": 1,
+"note": ""
+},
+{
+"x": 2190,
+"y": 253,
+"layer": "26b",
+"kind": "air",
+"sure": 2,
+"note": ""
+},
+{
+"x": 2388,
+"y": 1013,
+"layer": "24s",
+"kind": "air",
+"sure": 2,
+"note": ""
+},
+{
+"x": 2095,
+"y": 1080,
+"layer": "19",
+"kind": "air",
+"sure": 1,
+"note": ""
+}
+]
+},
+"28": {
+"when": "22:14:19",
+"marks": [
+{
+"x": 70,
+"y": 553,
+"layer": "27e",
+"kind": "jump",
+"sure": 2,
+"note": "through a hole to another strand"
+},
+{
+"x": 1050,
+"y": 780,
+"layer": "24",
+"kind": "jump",
+"sure": 2,
+"note": ""
+},
+{
+"x": 985,
+"y": 921,
+"layer": "22",
+"kind": "air",
+"sure": 1,
+"note": ""
+},
+{
+"x": 1462,
+"y": 922,
+"layer": "21",
+"kind": "jump",
+"sure": 1,
+"note": ""
+},
+{
+"x": 1928,
+"y": 860,
+"layer": "21",
+"kind": "air",
+"sure": 2,
+"note": "through a hole"
+},
+{
+"x": 2066,
+"y": 780,
+"layer": "20",
+"kind": "jump",
+"sure": 1,
+"note": ""
+}
+]
+}
+}

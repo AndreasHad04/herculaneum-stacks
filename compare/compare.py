@@ -14,13 +14,18 @@ A sheet that skips to its neighbour half way does not show in these numbers, the
 
 The planes lie in compare/planes as PNG files, cut out of the public volume (planes.json holds the volume, the height of
 every plane, the corner of the cut and the grey level that counts as papyrus). The files with _block in their name say where
-the block is: the shell of the sample holder is bright too, but it is no papyrus. --check reads the planes from the volume
-again.
+the block is: the shell of the sample holder is bright too, but it is no papyrus. The planes of PHerc1756p come with the
+repository, those of the other blocks (40 to 100 MB each) are fetched from its release page the first time they are needed.
+--check reads the planes from the volume again.
 --judge name=folder adds the share of the surface of somebody else's sheets that stays on one sheet of the set.
 """
 import argparse
+import hashlib
 import json
 import time
+import urllib.request
+import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import cv2
@@ -65,13 +70,13 @@ def area_cm2(q, ok, um):
 
 def cut(q, ok, z):
     """line segments (n, 2, y x) where a sheet crosses the plane z"""
-    a, b, c, d = q[:-1, :-1], q[:-1, 1:], q[1:, :-1], q[1:, 1:]
-    g = ok[:-1, :-1] & ok[:-1, 1:] & ok[1:, :-1] & ok[1:, 1:]
-    h = np.stack([p[..., 0] for p in (a, b, c, d)])
-    g &= (h.min(0) < z) & (h.max(0) >= z)
+    up = (q[..., 0] >= z).view(np.uint8)
+    n = up[:-1, :-1] + up[:-1, 1:] + up[1:, :-1] + up[1:, 1:]  # corners above the plane, a cell with 1 to 3 of them crosses it
+    i, j = np.nonzero((n > 0) & (n < 4) & ok[:-1, :-1] & ok[:-1, 1:] & ok[1:, :-1] & ok[1:, 1:])
+    a, b, c, d = q[i, j], q[i, j + 1], q[i + 1, j], q[i + 1, j + 1]
     out = []
     for tri in ((a, b, c), (b, d, c)):
-        t = np.stack([p[g] for p in tri], 1)
+        t = np.stack(tri, 1)
         h = t[..., 0] - z
         m = (h.min(1) < 0) & (h.max(1) >= 0)
         t, h = t[m], h[m]
@@ -88,40 +93,43 @@ def cut(q, ok, z):
     return np.concatenate(out) if out else np.zeros((0, 2, 2), np.float32)
 
 
-def draw(lines, corner, shape):
-    """0 on the lines, 1 elsewhere"""
-    im = np.ones(shape, np.uint8)
-    for p in np.rint(lines - corner).astype(int):
-        cv2.line(im, (int(p[0, 1]), int(p[0, 0])), (int(p[1, 1]), int(p[1, 0])), 0, 1)
-    return im
+def draw(lines, corner, shape, margin):
+    """the pixels of a line in a window that ends MARGIN pixels beside it, and that window (rows, columns)"""
+    p = np.rint(lines - corner).astype(np.int32)
+    lo = np.clip(p.min((0, 1)) - margin, 0, shape)
+    hi = np.clip(p.max((0, 1)) + margin + 1, 0, shape)
+    im = np.zeros(np.maximum(hi - lo, 0), np.uint8)
+    if im.size:
+        cv2.polylines(im, list((p - lo)[..., ::-1]), False, 1, 1)
+    return im > 0, (slice(lo[0], hi[0]), slice(lo[1], hi[1]))
 
 
 def one_plane(sheets, z, im, info, block=None):
-    """the counts of one plane in pixels, and for every sheet that crosses it its line and the parts of it that are off the papyrus or beside another sheet"""
+    """the counts of one plane in pixels, and for every sheet that crosses it its line, a window round it and in that window the parts that are off the papyrus or beside another sheet"""
     near, close = 75 / info['voxel_um'], 50 / info['voxel_um']
     pap = cv2.morphologyEx((im > info['level']).astype(np.uint8), cv2.MORPH_OPEN, np.ones((2, 2), np.uint8))
     if block is not None:
         pap[block == 0] = 0
-    to_pap = cv2.distanceTransform(1 - pap, cv2.DIST_L2, 5)
-    here = []
+    beside = cv2.distanceTransform(1 - pap, cv2.DIST_L2, 5) > 2
+    here, count = [], np.zeros(im.shape, np.int16)
     for name, q, ok in sheets:
-        if q[ok][:, 0].min() <= z <= q[ok][:, 0].max():
-            lines = cut(q, ok, z)
-            w = draw(lines, np.array(info['corner'], np.float32), im.shape) == 0
+        lines = cut(q, ok, z)
+        if len(lines):
+            w, box = draw(lines, np.array(info['corner'], np.float32), im.shape, int(close) + 3)
             if w.any():
-                here.append((name, lines, w))
-    count = sum(w.astype(np.int16) for _, _, w in here) if here else np.zeros(im.shape, np.int16)
+                here.append((name, lines, w, box))
+                count[box] += w
     dist = cv2.distanceTransform((count == 0).astype(np.uint8), cv2.DIST_L2, 5) if here else np.full(im.shape, 1e9, np.float32)
     n = dict(papyrus=int(pap.sum()), reached=int(((dist <= near) & (pap > 0)).sum()), line=0, on=0, close=0)
     parts = []
-    for name, lines, w in here:
-        off = w & (to_pap > 2)
-        rest = (count - w) > 0
+    for name, lines, w, box in here:
+        off = w & beside[box]
+        rest = (count[box] - w) > 0
         double = w & (cv2.distanceTransform((~rest).astype(np.uint8), cv2.DIST_L2, 5) < close) if rest.any() else np.zeros_like(w)
         n['line'] += int(w.sum())
         n['on'] += int(w.sum() - off.sum())
         n['close'] += int(double.sum())
-        parts.append((name, lines, off, double))
+        parts.append((name, lines, box, off, double))
     return n, parts
 
 
@@ -130,7 +138,8 @@ def shares(n):
 
 
 def measure(sheets, planes, info):
-    each = [one_plane(sheets, z, im, info, block)[0] for z, im, block in planes]
+    with ThreadPoolExecutor() as pool:
+        each = list(pool.map(lambda p: one_plane(sheets, p[0], p[1], info, p[2])[0], planes))
     return shares({k: sum(n[k] for n in each) for k in each[0]})
 
 
@@ -159,7 +168,7 @@ def judge(sheets, pieces, least_cm2, um):
         gap = np.linalg.norm(np.diff(q, axis=1), axis=-1)[ok[:, 1:] & ok[:, :-1]]
         step = max(1, int(round(32 / max(1, np.median(gap)))))
         p = q[::step, ::step][ok[::step, ::step]]
-        far, i = tree.query(p, k=6, distance_upper_bound=60)
+        far, i = tree.query(p, k=6, distance_upper_bound=60, workers=-1)
         there = np.isfinite(far)
         i = np.where(there, i, 0)
         d = np.where(there, np.abs(((p[:, None] - pos[i]) * across[i]).sum(-1)), np.inf)
@@ -171,6 +180,26 @@ def judge(sheets, pieces, least_cm2, um):
             on += len(t)
             one += np.unique(t, return_counts=True)[1].max()
     return dict(on_a_sheet=on / max(every, 1), of_these_on_one=one / max(on, 1))
+
+
+def fetch(block, info):
+    """the planes of a block that do not come with the repository: one archive, checked by its sha256, unpacked beside the others"""
+    a = info['archive']
+    print(f'fetching the planes of {block}, {a["mb"]} MB, {a["url"]}', flush=True)
+    f = HERE / 'planes' / f'{block}.zip.part'
+    h = hashlib.sha256()
+    with urllib.request.urlopen(a['url']) as r, f.open('wb') as o:
+        while b := r.read(1 << 20):
+            o.write(b)
+            h.update(b)
+    if h.hexdigest() != a['sha256']:
+        f.unlink()
+        raise SystemExit('the archive arrived damaged, please run the script again')
+    with zipfile.ZipFile(f) as z:
+        for n in z.namelist():
+            if n.startswith(block) and n.endswith('.png') and '/' not in n:
+                (HERE / 'planes' / n).write_bytes(z.read(n))
+    f.unlink()
 
 
 def again(call, tries=6):
@@ -192,6 +221,8 @@ def read_planes(block, info, check):
         import zarr
         quiet = aiohttp.ClientTimeout(total=None, sock_connect=30, sock_read=60)  # a silent line is given up, a slow one is not
         v = again(lambda: zarr.open(info['volume'], mode='r', storage_options={'client_kwargs': {'timeout': quiet}})['0'])
+    if not all((HERE / 'planes' / f'{block}_z{z:05d}{k}.png').exists() for z in info['planes'] for k in ('', '_block')):
+        fetch(block, info)
     for z in info['planes']:
         im = cv2.imread(str(HERE / 'planes' / f'{block}_z{z:05d}.png'), 0)
         if check:

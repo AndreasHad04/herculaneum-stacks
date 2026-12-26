@@ -53,5 +53,349 @@
     ]
    }
   }
+ },
+ "cass94snumero": {
+  "volume": "https://vesuvius-challenge-open-data.s3.amazonaws.com/cass94snumero/volumes/20261223085728-8.139um-1.6m-99keV-masked-fast-q1-c64-v0.3.2.vcd3d.zarr",
+  "voxel_um": 8.139,
+  "level": 83.0,
+  "corner": [
+   2147,
+   597
+  ],
+  "size": [
+   1588,
+   4346
+  ],
+  "planes": [
+   664,
+   1096,
+   1528,
+   1960,
+   2392,
+   2824,
+   3256,
+   3688,
+   4120,
+   4552,
+   4984,
+   5416,
+   5848,
+   6280,
+   6712,
+   7144,
+   7576,
+   8008,
+   8440,
+   8872,
+   9304,
+   9736,
+   10168,
+   10600
+  ],
+  "earlier": {
+   "20261205154307": {
+    "z": [
+     1,
+     9.0
+    ],
+    "y": [
+     -1,
+     5445.0
+    ],
+    "x": [
+     1,
+     0.0
+    ]
+   }
+  },
+  "archive": {
+   "url": "https://github.com/AndreasHad04/herculaneum-stacks/releases/download/v1.2/planes_cass94snumero.zip",
+   "mb": 60,
+   "sha256": "596e6a8d2c575560d4a811c2e8c3dc3d2bed81b0b5a527a43f28f518afd5cc49"
+  }
+ },
+ "PHerc1585p": {
+  "volume": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc1585p/volumes/20261223084857-8.139um-1.6m-99keV-masked-fast-q1-c64-v0.3.2.vcd3d.zarr",
+  "voxel_um": 8.139,
+  "level": 88.0,
+  "corner": [
+   2493,
+   552
+  ],
+  "size": [
+   2054,
+   6952
+  ],
+  "planes": [
+   1147,
+   1520,
+   1893,
+   2267,
+   2640,
+   3013,
+   3387,
+   3760,
+   4133,
+   4507,
+   4880,
+   5253,
+   5627,
+   6000,
+   6373,
+   6747,
+   7120,
+   7493,
+   7867,
+   8240,
+   8613,
+   8987,
+   9360,
+   9733
+  ],
+  "earlier": {
+   "20261205015902": {
+    "z": [
+     1,
+     9.0
+    ],
+    "y": [
+     -1,
+     8163.0
+    ],
+    "x": [
+     1,
+     0.0
+    ]
+   }
+  },
+  "archive": {
+   "url": "https://github.com/AndreasHad04/herculaneum-stacks/releases/download/v1.2/planes_PHerc1585p.zip",
+   "mb": 87,
+   "sha256": "c4d4e762fab889c1035c31a0a397153adcd9b114f19ac2a48b08274ecbd03aa8"
+  }
+ },
+ "PHerc0525": {
+  "volume": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc0525/volumes/20261223084929-8.139um-1.6m-99keV-masked-fast-q1-c64-v0.3.2.vcd3d.zarr",
+  "voxel_um": 8.139,
+  "level": 83.0,
+  "corner": [
+   2912,
+   456
+  ],
+  "size": [
+   2495,
+   7265
+  ],
+  "planes": [
+   765,
+   1144,
+   1523,
+   1901,
+   2280,
+   2659,
+   3037,
+   3416,
+   3795,
+   4173,
+   4552,
+   4931,
+   5309,
+   5688,
+   6067,
+   6445,
+   6824,
+   7203,
+   7581,
+   7960,
+   8339,
+   8717,
+   9096,
+   9475
+  ],
+  "earlier": {
+   "20261202220017": {
+    "z": [
+     1,
+     5.69
+    ],
+    "y": [
+     -1,
+     8564.64
+    ],
+    "x": [
+     1,
+     3.15
+    ]
+   }
+  },
+  "archive": {
+   "url": "https://github.com/AndreasHad04/herculaneum-stacks/releases/download/v1.2/planes_PHerc0525.zip",
+   "mb": 93,
+   "sha256": "876950043b18eaac479a7e8aac5229b70ea8673f1dd973e5b1e6f5f4c9435f51"
+  }
+ },
+ "PHerc1592p": {
+  "volume": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc1592p/volumes/20261223090132-8.139um-1.6m-99keV-masked-fast-q1-c64-v0.3.2.vcd3d.zarr",
+  "voxel_um": 8.139,
+  "level": 86.0,
+  "corner": [
+   1845,
+   551
+  ],
+  "size": [
+   2764,
+   6237
+  ],
+  "planes": [
+   699,
+   1200,
+   1701,
+   2203,
+   2704,
+   3205,
+   3707,
+   4208,
+   4709,
+   5211,
+   5712,
+   6213,
+   6715,
+   7216,
+   7717,
+   8219,
+   8720,
+   9221,
+   9723,
+   10224,
+   10725,
+   11227,
+   11728,
+   12229
+  ],
+  "earlier": {
+   "20261204170816": {
+    "z": [
+     1,
+     8.25
+    ],
+    "y": [
+     -1,
+     7558.56
+    ],
+    "x": [
+     1,
+     1.06
+    ]
+   }
+  },
+  "archive": {
+   "url": "https://github.com/AndreasHad04/herculaneum-stacks/releases/download/v1.2/planes_PHerc1592p.zip",
+   "mb": 102,
+   "sha256": "14a1adb174ce55f821fc8bbdd95c4f53c57674a8f714b119ebdebc0f057bdf16"
+  }
+ },
+ "PHerc1482p": {
+  "volume": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc1482p/volumes/20261223084738-8.141um-1.6m-99keV-masked-fast-q1-c64-v0.3.2.vcd3d.zarr",
+  "voxel_um": 8.141,
+  "level": 87.0,
+  "corner": [
+   2903,
+   674
+  ],
+  "size": [
+   2152,
+   5281
+  ],
+  "planes": [
+   328,
+   600,
+   872,
+   1144,
+   1416,
+   1688,
+   1960,
+   2232,
+   2504,
+   2776,
+   3048,
+   3320,
+   3592,
+   3864,
+   4136,
+   4408,
+   4680,
+   4952,
+   5224,
+   5496,
+   5768,
+   6040,
+   6312,
+   6584
+  ],
+  "earlier": {
+   "20261201174606": {
+    "z": [
+     1,
+     2.46
+    ],
+    "y": [
+     -1,
+     6466.85
+    ],
+    "x": [
+     1,
+     1.34
+    ]
+   }
+  },
+  "archive": {
+   "url": "https://github.com/AndreasHad04/herculaneum-stacks/releases/download/v1.2/planes_PHerc1482p.zip",
+   "mb": 58,
+   "sha256": "0137decae005dd635719dc0d17d1b8ba9947289a3fc3c7cc26ef5b1a48b8ccff"
+  }
+ },
+ "PHerc0608p": {
+  "volume": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc0608p/volumes/20261222180727-8.139um-1.6m-99keV-masked-fast-q1-c64-v0.3.2.vcd3d.zarr",
+  "voxel_um": 8.139,
+  "level": 90.0,
+  "corner": [
+   2470,
+   430
+  ],
+  "size": [
+   1968,
+   4827
+  ],
+  "planes": [
+   699,
+   944,
+   1189,
+   1435,
+   1680,
+   1925,
+   2171,
+   2416,
+   2661,
+   2907,
+   3152,
+   3397,
+   3643,
+   3888,
+   4133,
+   4379,
+   4624,
+   4869,
+   5115,
+   5360,
+   5605,
+   5851,
+   6096,
+   6341
+  ],
+  "archive": {
+   "url": "https://github.com/AndreasHad04/herculaneum-stacks/releases/download/v1.2/planes_PHerc0608p.zip",
+   "mb": 67,
+   "sha256": "8c097e1e763687b159e5b6d536ef99c77a6239f490946fca2c311753a5092fe0"
+  }
  }
 }

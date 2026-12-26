@@ -1,0 +1,162 @@
+block,layer,fault,z,y,x,doubt_mark,found_by,cut_out_since,place
+PHerc0525,8,no papyrus under it,4547,4527,4016,yes,both looks,no,9
+PHerc0525,9,steps onto the next sheet,4550,4525,4033,yes,both looks,no,9
+PHerc0525,19b,number changes along the sheet,4556,4299,3689,yes,script,no,9
+PHerc0525,23,no papyrus under it,4567,4289,3748,yes,both looks,no,9
+PHerc0525,17,number changes along the sheet,4570,4391,3951,yes,script,no,9
+PHerc0525,17,no papyrus under it,4573,4486,4135,yes,both looks,no,9
+PHerc0525,21,steps onto the next sheet,4586,4450,4163,yes,both looks,no,9
+PHerc0525,47,no papyrus under it,908,4407,4574,yes,second look,no,10
+PHerc0525,47s,no papyrus under it,941,4398,4669,yes,second look,no,10
+PHerc0525,48,no papyrus under it,947,4316,4806,yes,both looks,no,10
+PHerc0525,43,no papyrus under it,1033,4359,4952,yes,both looks,no,10
+PHerc0525,45,no papyrus under it,1053,4353,5013,yes,both looks,no,10
+PHerc0525,33,number changes along the sheet,1073,4442,4930,no,first look,no,10
+PHerc0525,42,no papyrus under it,1088,4392,5040,yes,second look,no,10
+PHerc0525,31,no papyrus under it,1091,4504,4883,yes,both looks,no,10
+PHerc0525,28,steps onto the next sheet,7577,3710,6320,yes,both looks,no,11
+PHerc0525,31,steps onto the next sheet,7586,3676,6309,yes,both looks,no,11
+PHerc0525,31,number changes along the sheet,7633,3650,6323,yes,first look,no,11
+PHerc0525,26,number changes along the sheet,7677,3677,6360,yes,second look,no,11
+PHerc0525,41t,number changes along the sheet,7683,3501,6284,no,first look,no,11
+PHerc0525,28,steps onto the next sheet,7714,3659,6373,yes,second look,no,11
+PHerc0525,44b,number changes along the sheet,7773,3471,6320,no,script,no,11
+PHerc0525,40,steps onto the next sheet,7944,3476,6417,yes,both looks,no,11
+PHerc0525,40,no papyrus under it,8008,3462,6446,yes,second look,no,11
+PHerc0525,30,no papyrus under it,8039,3544,6500,yes,both looks,no,11
+PHerc0525,32,number changes along the sheet,8039,3536,6497,no,first look,no,11
+PHerc0525,38,no papyrus under it,8072,3485,6492,yes,second look,no,11
+PHerc0525,42,no papyrus under it,8072,3430,6467,yes,both looks,no,11
+PHerc0525,50,steps onto the next sheet,9670,3349,6029,no,both looks,no,12
+PHerc0525,40,no papyrus under it,9877,3509,5799,yes,both looks,no,12
+PHerc0608p,81,steps onto the next sheet,5924,3044,4151,yes,second look,no,17
+PHerc0608p,16u,number changes along the sheet,1978,3698,4329,no,first look,no,18
+PHerc0608p,22,steps onto the next sheet,1998,3617,4339,yes,second look,no,18
+PHerc0608p,28,number changes along the sheet,2087,3561,4340,no,first look,no,18
+PHerc0608p,17,number changes along the sheet,2128,3693,4316,no,first look,no,18
+PHerc0608p,16u,number changes along the sheet,2235,3690,4307,no,first look,no,18
+PHerc0608p,22u,number changes along the sheet,2302,3637,4309,no,first look,no,18
+PHerc0608p,29,number changes along the sheet,2397,3588,4308,yes,first look,no,18
+PHerc0608p,21,number changes along the sheet,2410,3677,4293,yes,first look,no,18
+PHerc0608p,42t,number changes along the sheet,3540,3432,3758,yes,first look,no,19
+PHerc0608p,43t,number changes along the sheet,3778,3380,3803,no,first look,no,19
+PHerc0608p,58u,number changes along the sheet,3802,3225,3827,yes,first look,no,19
+PHerc0608p,55u,number changes along the sheet,3843,3257,3829,no,first look,no,19
+PHerc0608p,55u,number changes along the sheet,3953,3235,3849,yes,first look,no,19
+PHerc0608p,47,steps onto the next sheet,6029,3461,1643,yes,both looks,no,20
+PHerc0608p,62s,no papyrus under it,6293,3274,1721,no,both looks,no,20
+PHerc1482p,13,number changes along the sheet,4516,4119,2393,yes,script,no,13
+PHerc1482p,19,steps onto the next sheet,4541,4230,2483,yes,second look,no,13
+PHerc1482p,20,steps onto the next sheet,4551,4225,2556,yes,second look,no,13
+PHerc1482p,21,steps onto the next sheet,4556,4261,2561,yes,both looks,no,13
+PHerc1482p,21,no papyrus under it,4567,4282,2625,yes,second look,no,13
+PHerc1482p,24,no papyrus under it,4587,4352,2713,yes,both looks,no,13
+PHerc1482p,25,no papyrus under it,4593,4347,2756,no,both looks,no,13
+PHerc1482p,27,no papyrus under it,4597,4342,2783,no,second look,no,13
+PHerc1482p,38,number changes along the sheet,4597,4507,2674,no,script,no,13
+PHerc1482p,41b,number changes along the sheet,6169,3596,4085,yes,second look,no,14
+PHerc1482p,39,steps onto the next sheet,6289,3560,3936,no,both looks,no,14
+PHerc1482p,54,no papyrus under it,6290,3744,3972,yes,both looks,no,14
+PHerc1482p,40,number changes along the sheet,6332,3567,3887,no,first look,no,14
+PHerc1482p,44,no papyrus under it,4464,4315,1905,yes,both looks,no,15
+PHerc1482p,46,number changes along the sheet,4535,4352,2009,no,script,no,15
+PHerc1482p,41v,number changes along the sheet,4537,4296,2021,yes,first look,no,15
+PHerc1482p,48,number changes along the sheet,4571,4406,2056,no,script,no,15
+PHerc1482p,44s,number changes along the sheet,4698,4437,2248,no,first look,no,15
+PHerc1482p,41,number changes along the sheet,4777,4424,2373,yes,script,no,15
+PHerc1482p,59b,number changes along the sheet,5211,4563,2158,no,first look,no,16
+PHerc1482p,10b,number changes along the sheet,5218,4511,2174,no,first look,no,16
+PHerc1482p,10u,number changes along the sheet,5218,4523,2169,no,first look,no,16
+PHerc1482p,57b,number changes along the sheet,5218,4537,2165,no,first look,no,16
+PHerc1482p,65c,steps onto the next sheet,5242,4661,2113,yes,both looks,no,16
+PHerc1482p,62b,steps onto the next sheet,5294,4601,2117,no,both looks,no,16
+PHerc1482p,10b,steps onto the next sheet,5310,4501,2147,yes,second look,no,16
+PHerc1482p,64b,steps onto the next sheet,5313,4637,2098,no,both looks,no,16
+PHerc1482p,62b,steps onto the next sheet,5314,4610,2107,no,second look,no,16
+PHerc1585p,21s,no papyrus under it,4106,3765,2919,yes,first look,no,5
+PHerc1585p,25,steps onto the next sheet,4177,3806,2945,yes,second look,no,5
+PHerc1585p,26,no papyrus under it,4220,3838,2964,no,second look,no,5
+PHerc1585p,28b,steps onto the next sheet,4360,3826,2975,yes,both looks,no,5
+PHerc1585p,36,steps onto the next sheet,4459,3909,3023,no,first look,no,5
+PHerc1585p,8b,steps onto the next sheet,2805,3241,2676,yes,both looks,no,6
+PHerc1585p,9b,steps onto the next sheet,2846,3294,2692,no,second look,no,6
+PHerc1585p,5b,steps onto the next sheet,2935,3167,2713,yes,both looks,yes,6
+PHerc1585p,10b,steps onto the next sheet,2978,3235,2731,yes,second look,no,6
+PHerc1585p,10y,steps onto the next sheet,3026,3370,2755,yes,first look,no,6
+PHerc1585p,11d,steps onto the next sheet,3030,3240,2748,no,second look,no,6
+PHerc1585p,12g,steps onto the next sheet,3051,3316,2760,no,both looks,no,6
+PHerc1585p,5t,number changes along the sheet,3056,3175,2752,no,first look,no,6
+PHerc1585p,12g,steps onto the next sheet,3059,3330,2763,no,first look,no,6
+PHerc1585p,12k,steps onto the next sheet,3059,3307,2761,yes,both looks,no,6
+PHerc1585p,12b,steps onto the next sheet,3104,3271,2774,yes,both looks,no,6
+PHerc1585p,11d,steps onto the next sheet,3118,3246,2777,no,second look,no,6
+PHerc1585p,17s,steps onto the next sheet,3235,3408,2824,yes,second look,no,6
+PHerc1585p,11,number changes along the sheet,3243,3314,2821,no,script,no,6
+PHerc1585p,6,steps onto the next sheet,3288,3251,2831,no,both looks,no,6
+PHerc1585p,83v,number changes along the sheet,4210,3982,5792,no,first look,no,7
+PHerc1592p,14,steps onto the next sheet,6013,3428,2156,yes,first look,no,21
+PHerc1592p,27,number changes along the sheet,6054,3248,2180,yes,first look,no,21
+PHerc1592p,54,number changes along the sheet,4796,2851,2121,no,first look,no,22
+PHerc1592p,48,steps onto the next sheet,4919,2930,2160,yes,both looks,no,22
+PHerc1592p,48,steps onto the next sheet,4973,2916,2166,yes,both looks,no,22
+PHerc1592p,55,number changes along the sheet,5172,2763,2164,no,first look,no,22
+PHerc1592p,12c,steps onto the next sheet,1892,3733,3182,no,second look,no,23
+PHerc1592p,18,steps onto the next sheet,1913,3639,3135,yes,second look,no,23
+PHerc1592p,41u,no papyrus under it,9192,3306,2567,yes,first look,no,24
+PHerc1592p,48s,no papyrus under it,9444,3177,2636,yes,both looks,no,24
+PHerc1592p,48,steps onto the next sheet,9471,3200,2648,yes,both looks,no,24
+PHerc1592p,56,steps onto the next sheet,9477,3073,2636,no,second look,no,24
+PHerc1592p,48,steps onto the next sheet,9594,3213,2690,yes,second look,no,24
+PHerc1592p,48,no papyrus under it,9670,3213,2715,yes,both looks,no,24
+PHerc1592p,47,no papyrus under it,9721,3234,2734,yes,both looks,no,24
+PHerc1756p,35,number changes along the sheet,1902,2873,3487,no,first look,no,1
+PHerc1756p,24,number changes along the sheet,1946,2980,3495,yes,script,no,1
+PHerc1756p,42,steps onto the next sheet,1979,2774,3599,yes,both looks,no,1
+PHerc1756p,29,steps onto the next sheet,2001,2923,3570,no,first look,no,1
+PHerc1756p,35,number changes along the sheet,2045,2860,3636,no,both looks,no,1
+PHerc1756p,31,no papyrus under it,2050,2900,3628,yes,second look,no,1
+PHerc1756p,36,no papyrus under it,2053,2849,3648,yes,both looks,no,1
+PHerc1756p,24,no papyrus under it,2070,2982,3619,yes,first look,no,1
+PHerc1756p,39,steps onto the next sheet,2107,2782,3725,yes,second look,no,1
+PHerc1756p,30,no papyrus under it,2108,2908,3683,yes,second look,no,1
+PHerc1756p,39,steps onto the next sheet,2170,2785,3788,yes,second look,no,1
+PHerc1756p,33w,number changes along the sheet,2178,2853,3772,yes,first look,no,1
+PHerc1756p,39,steps onto the next sheet,2188,2788,3805,yes,second look,no,1
+PHerc1756p,14t,number changes along the sheet,2292,3366,2733,no,first look,no,2
+PHerc1756p,14,number changes along the sheet,2317,3408,2676,no,first look,no,2
+PHerc1756p,28,no papyrus under it,2440,3361,2567,yes,second look,no,2
+PHerc1756p,29,steps onto the next sheet,2441,3349,2574,yes,second look,no,2
+PHerc1756p,26s,no papyrus under it,2460,3367,2541,yes,first look,no,2
+PHerc1756p,26,steps onto the next sheet,2486,3356,2517,yes,both looks,no,2
+PHerc1756p,20,steps onto the next sheet,2504,3470,2424,yes,second look,no,2
+PHerc1756p,22,steps onto the next sheet,2505,3375,2484,yes,first look,no,2
+PHerc1756p,16,steps onto the next sheet,2524,3516,2371,yes,second look,no,2
+PHerc1756p,9,steps onto the next sheet,2600,3429,2340,yes,both looks,no,2
+PHerc1756p,41,steps onto the next sheet,1936,3073,2040,yes,second look,no,3
+PHerc1756p,47,no papyrus under it,1942,2988,2102,yes,both looks,no,3
+PHerc1756p,33s,no papyrus under it,1947,3193,1869,yes,second look,no,3
+PHerc1756p,38s,no papyrus under it,1958,3072,1943,yes,second look,no,3
+PHerc1756p,36,no papyrus under it,2610,2853,1552,yes,both looks,no,4
+PHerc1756p,53,no papyrus under it,2634,2685,1495,yes,both looks,yes,4
+PHerc1756p,33w,number changes along the sheet,2636,2879,1720,no,first look,no,4
+PHerc1756p,54,no papyrus under it,2644,2677,1537,yes,both looks,yes,4
+PHerc1756p,43b,number changes along the sheet,2655,2812,1742,no,first look,no,4
+cass94snumero_lower,12,steps onto the next sheet,9920,3235,1874,yes,first look,no,27
+cass94snumero_lower,24s,no papyrus under it,10222,3087,1513,no,first look,no,27
+cass94snumero_lower,26b,steps onto the next sheet,10227,3279,1496,yes,both looks,no,27
+cass94snumero_lower,24,steps onto the next sheet,10138,3184,1067,yes,both looks,no,28
+cass94snumero_lower,19,steps onto the next sheet,10146,2954,863,yes,second look,no,28
+cass94snumero_lower,21,no papyrus under it,10151,3021,919,yes,both looks,no,28
+cass94snumero_lower,27e,steps onto the next sheet,10153,3378,1230,yes,both looks,no,28
+cass94snumero_lower,20,steps onto the next sheet,10177,3003,893,yes,second look,no,28
+cass94snumero_lower,25,steps onto the next sheet,10179,3100,977,no,second look,no,28
+cass94snumero_lower,27e,steps onto the next sheet,10317,3113,932,no,second look,no,28
+cass94snumero_upper,24,steps onto the next sheet,6448,2843,2344,yes,both looks,no,25
+cass94snumero_upper,17,no papyrus under it,6623,2966,2388,yes,second look,no,25
+cass94snumero_upper,35,no papyrus under it,6781,2753,2565,yes,both looks,no,25
+cass94snumero_upper,19b,number changes along the sheet,6847,2963,2514,yes,first look,no,25
+cass94snumero_upper,31,number changes along the sheet,6863,2796,2592,yes,second look,no,25
+cass94snumero_upper,3,no papyrus under it,7471,3244,2361,no,second look,no,26
+cass94snumero_upper,1,steps onto the next sheet,7554,3181,2064,no,second look,no,26
+cass94snumero_upper,7,no papyrus under it,7556,3043,2107,yes,both looks,no,26
+cass94snumero_upper,1,number changes along the sheet,7568,3171,2010,yes,second look,no,26

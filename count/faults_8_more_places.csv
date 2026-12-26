@@ -1,0 +1,41 @@
+block,layer,fault,z,y,x,doubt_mark,place
+PHerc0525,13,steps onto the next sheet,3407,4279,6278,no,3
+PHerc0525,15u,number changes along the sheet,3860,4344,6532,no,3
+PHerc0525,20,no papyrus under it,3561,4213,6352,yes,3
+PHerc0525,23,no papyrus under it,3679,4219,6417,yes,3
+PHerc0525,24,no papyrus under it,3656,4204,6402,no,3
+PHerc0525,30,steps onto the next sheet,3672,4101,6397,yes,3
+PHerc0608p,15z,number changes along the sheet,2136,3710,3153,no,5
+PHerc0608p,21v,number changes along the sheet,1923,3685,2836,no,5
+PHerc1482p,24t,number changes along the sheet,2600,4540,1907,no,4
+PHerc1482p,25,no papyrus under it,2528,4560,1381,yes,4
+PHerc1482p,29,number changes along the sheet,2569,4553,1680,no,4
+PHerc1585p,21h,number changes along the sheet,7358,3258,3212,no,2
+PHerc1585p,29c,steps onto the next sheet,7267,3261,3009,no,2
+PHerc1585p,36,number changes along the sheet,7334,3443,3311,yes,2
+PHerc1585p,39,number changes along the sheet,7295,3445,3225,no,2
+PHerc1585p,39,number changes along the sheet,7342,3477,3357,no,2
+PHerc1592p,35,no papyrus under it,8081,3241,3076,yes,6
+PHerc1592p,35,no papyrus under it,8138,3280,3009,yes,6
+PHerc1592p,41u,no papyrus under it,7877,2949,3354,yes,6
+PHerc1592p,41v,no papyrus under it,7882,2939,3351,no,6
+PHerc1592p,42u,no papyrus under it,8154,3097,3037,no,6
+PHerc1592p,42u,no papyrus under it,8208,3132,2974,yes,6
+PHerc1756p,10,no papyrus under it,2742,3299,4245,yes,1
+PHerc1756p,10,steps onto the next sheet,2802,3245,4304,yes,1
+PHerc1756p,11,no papyrus under it,2767,3270,4271,yes,1
+PHerc1756p,12,no papyrus under it,2788,3226,4295,yes,1
+PHerc1756p,13,no papyrus under it,2786,3200,4298,yes,1
+PHerc1756p,13,steps onto the next sheet,2844,3142,4355,yes,1
+PHerc1756p,13,steps onto the next sheet,2951,3001,4467,yes,1
+PHerc1756p,18,no papyrus under it,2751,3153,4276,yes,1
+PHerc1756p,5,no papyrus under it,2705,3416,4196,yes,1
+PHerc1756p,6,no papyrus under it,2703,3402,4197,yes,1
+PHerc1756p,7,no papyrus under it,2701,3395,4196,yes,1
+cass94snumero_lower,1,steps onto the next sheet,5664,3346,3533,yes,8
+cass94snumero_lower,10,no papyrus under it,5706,3476,3589,yes,8
+cass94snumero_lower,8,number changes along the sheet,5541,3422,3236,yes,8
+cass94snumero_upper,34,number changes along the sheet,4084,2676,2712,no,7
+cass94snumero_upper,34b,number changes along the sheet,4048,2571,2341,yes,7
+cass94snumero_upper,39b,no papyrus under it,4054,2667,2252,yes,7
+cass94snumero_upper,49,number changes along the sheet,4043,2557,2287,no,7
