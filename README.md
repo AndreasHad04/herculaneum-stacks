@@ -6,6 +6,12 @@ An experiment in opening seven flat blocks of papyrus sheet by sheet on the comp
 
 *Three random places of 5 x 2.5 mm, the first one each of PHerc. 1585p, PHerc. 1592p and PHerc. 525. Left the scan, right the same place with every layer as thin dots, blue and green in turn. The circles are clear faults: a layer steps onto the next sheet, runs where there is no papyrus, or its number changes along one sheet. Where a layer runs through a gap for less than 0.15 mm there is no circle. Yellow circles have no doubt mark in this set, the orange ones have. That is 12 of 14 here, over all 28 places it is 106 of 161.*
 
+**Where to start**
+
+- To look for letters: layers 15, 25, 31 and 40 of [PHerc. 525](https://andreashad04.github.io/herculaneum-stacks/?s=PHerc0525) and layers 65 to 88 of [PHerc. 1585p](https://andreashad04.github.io/herculaneum-stacks/?s=PHerc1585p).
+- For sheet labels to train on: [PHerc. 1592p](https://andreashad04.github.io/herculaneum-stacks/?s=PHerc1592p) and [PHerc. 608p](https://andreashad04.github.io/herculaneum-stacks/?s=PHerc0608p) had the fewest clear faults, 15 and 16 in four places. Leave out what the masks mark.
+- To test your own unrolling of a flat block: `compare/compare.py` counts on 24 planes of the scan how much of the papyrus your surfaces reach, and `count/faults.csv` has every clear fault with its place.
+
 **What to know before you use it**
 
 - 28 random places of 5 x 2.5 mm were checked line by line on enlarged pictures, twice, and the two passes didn't see each other's marks. 161 clear faults were found, there are probably about 175 or more. Of the 161, 65 are jumps onto the next sheet, 46 are stretches without papyrus, and 50 times the number changes along one sheet. That is about one every 1.3 cm along a line.
