@@ -21,6 +21,8 @@
   const pxNode = P.step / P.shrink                     // picture pixels between two kept nodes
   const mul = P.mul || 1, off = P.off || 0             // the strip lies on a coarser level of the scan, people get full resolution coordinates
   const full = p => p.map(v => Math.round(v * mul + off))
+  const N = S.finer                                    // the scan of the last days of December: one matrix leads there, rows for x, y, z
+  const finer = p => { const q = [p[2], p[1], p[0]].map(v => v * mul + off); return N.matrix.map(m => Math.round(m[0] * q[0] + m[1] * q[1] + m[2] * q[2] + m[3])).reverse() }
   const turns = Object.entries(P.turns).map(([t, v]) => ({ t: +t, ...v, W: v.w * 16 / P.shrink, H: v.h * 16 / P.shrink })).sort((a, b) => b.t - a.t)
   const byNumber = Object.fromEntries(turns.map(v => [v.t, v]))
 
@@ -124,8 +126,8 @@
     viewer.addOverlay({ element: pin, location: toView(f.x, f.y), checkResize: false })
     const mesh = `${SCROLL}_l${String(f.v.t).padStart(3, '0')}`
     const at = full(f.p).join(', '), r = Math.round((f.y - f.v.y) * P.shrink / 8), c = Math.round((f.x - f.v.x) * P.shrink / 8)   // the released meshes have a node every 8 voxels
-    $('card').innerHTML = `<b>${S.name}, layer ${f.v.t}</b><div>scan (z, y, x) <code>${at}</code></div><div>mesh <a target="_blank" rel="noopener" title="python get.py ${SCROLL}" href="${REPO}#use-it">${mesh}</a>, row ${r}, column ${c}</div>`
-    for (const [name, text] of [['Copy coordinate', at], ['Copy link', link(f)]]) {
+    $('card').innerHTML = `<b>${S.name}, layer ${f.v.t}</b><div>scan (z, y, x) <code>${at}</code></div>${N ? `<div title="scan ${N.volume}">${N.um.toFixed(1)} µm scan <code>${finer(f.p).join(', ')}</code></div>` : ''}<div>mesh <a target="_blank" rel="noopener" title="python get.py ${SCROLL}" href="${REPO}#use-it">${mesh}</a>, row ${r}, column ${c}</div>`
+    for (const [name, text] of [['Copy coordinate', at], ...(N ? [[`Copy ${N.um.toFixed(1)} µm`, finer(f.p).join(', ')]] : []), ['Copy link', link(f)]]) {
       const b = document.createElement('button')
       b.textContent = name
       b.onclick = () => navigator.clipboard.writeText(text).then(() => note('Copied'))
@@ -205,12 +207,14 @@
 
   const layers = () => {
     const paper = $('scan').checked
+    document.body.classList.toggle('plain', !$('brown').checked)
     ink.setOpacity(paper ? $('ink').value / 100 : 1)
     scan.setOpacity(paper ? 1 : 0)
     document.body.classList.toggle('white', !paper)
   }
   $('ink').addEventListener('input', layers)
   $('scan').addEventListener('change', layers)
+  $('brown').addEventListener('change', layers)
   const covers = {}
   const cover = async (box, dir, C) => {
     if (!covers[dir]) {

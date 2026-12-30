@@ -2,7 +2,8 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: 15px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif; overflow: hidden; }
 #view { position: absolute; inset: 52px 0 74px 0; }
-#view canvas, #strip canvas { filter: sepia(.32) saturate(1.15); }
+#view canvas, #strip canvas { filter: sepia(.48) saturate(2.2) hue-rotate(-3deg) brightness(.87) contrast(1.02); }
+body.plain #view canvas, body.plain #strip canvas { filter: none; }
 body.white #view { background: #fff; }
 body.white #view canvas { filter: none; }
 header { position: absolute; inset: 0 0 auto 0; height: 52px; display: flex; align-items: center; gap: 16px; padding: 0 14px 0 18px; background: #14120f; border-bottom: 1px solid var(--line); }
