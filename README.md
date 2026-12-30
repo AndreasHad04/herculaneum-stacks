@@ -1,6 +1,6 @@
 # PHYLLO
 
-An experiment in opening seven flat blocks of papyrus sheet by sheet on the computer, version 1.2. It is a first pass and there are many errors in it.
+An experiment in opening seven flat blocks of papyrus sheet by sheet on the computer, version 1.2. There are many errors in it.
 
 ![Three places in the scan, left as they are, right with the layers as thin dots and the clear faults circled](figures/cross_sections.jpg)
 
@@ -14,7 +14,7 @@ An experiment in opening seven flat blocks of papyrus sheet by sheet on the comp
 - 93.1 to 96.7 percent of the papyrus of a block has a layer. The rest is torn or pressed into its neighbour.
 - Black in the pictures is what an ink model puts out, and the model also marks fibres and cracks. On layers 25 and 31 of PHerc. 525 it is writing: Sean Johnson of the Vesuvius Challenge found it with the page on the morning this version came out and [posted it](https://discord.com/channels/1079907749569237093/1079907750265499772/1586262022155276379). I have not read any of it myself.
 
-**[Look at the layers in your browser](https://andreashad04.github.io/herculaneum-stacks/)** (nothing to install, works on a phone)
+**[Look at the layers in your browser](https://andreashad04.github.io/herculaneum-stacks/)** (works on a phone)
 
 ## Why
 
@@ -69,8 +69,8 @@ Every one of the 161 clear faults stands in [count/faults.csv](count/faults.csv)
 
 ## How I measured
 
-- **Two passes that didn't see each other's marks.** The seed (2313766402) was written down before the draw and no place was drawn again. Every place was cut into three pictures, 84 in all, enlarged, with the layers drawn in thinly, and every line was followed from end to end, 230 cm together. The first pass has 103 faults in the count, the second one 104, both have 56, together 151. The marks of either pass were closed with a hash (sha256 8ffc2674289c23a2 and 127a149cbe0fdeb1) before a doubt mark or a number of mine was laid beside them. What only one pass had was checked once more, 25 of 127 such marks did not hold or named a spot twice, and they are not counted. A script that looks for line ends where another number goes on found 10 number changes more, each one was checked in the scan. Places, marks and faults lie in [count/](count/).
-- **How many there are.** When two passes that don't see each other's marks find n1 and n2 faults and share m of them, there are about n1 x n2 / m. For jumps and stretches without papyrus that is 67 x 99 / 55, about 121. Of the number changes the first pass found 36, the script 33, and 22 are in both, so there are about 54. Together about 175, with a standard error of 6, or 7.6 on 10 cm of line. That is a lower limit: what is hard to see is missed by both.
+- **Two passes that didn't see each other's marks.** The seed (2313766402) was written down before the draw and no place was drawn again. Every place was cut into three pictures, 84 in all, enlarged, with the layers drawn in thinly, and every line was followed from end to end, 230 cm together. The first count has 103 faults, the second one 104, both have 56, together 151. The marks of either pass were closed with a hash (sha256 8ffc2674289c23a2 and 127a149cbe0fdeb1) before a doubt mark or a number of mine was laid beside them. What only one pass had was checked once more, 25 of 127 such marks did not hold or named a spot twice, and they are not counted. A script that looks for line ends where another number goes on found 10 number changes more, each one was checked in the scan. Places, marks and faults lie in [count/](count/).
+- **How many there are.** When two passes that don't see each other's marks find n1 and n2 faults and share m of them, there are about n1 x n2 / m. For jumps and stretches without papyrus that is 67 x 99 / 55, about 121. Of the number changes the first look found 36, the script 33, and 22 are in both, so there are about 54. Together about 175, with a standard error of 6, or 7.6 on 10 cm of line. That is a lower limit: what is hard to see is missed by both.
 - **The doubt marks against the count.** A mark counts when it lies within 0.25 mm of the fault on the same layer. That holds for 106 of 161, and for a place picked blindly on a line in 22% of the cases. But I had set the limits of the scan test on these places. On 8 more places, drawn later (seed 3751232776, sha256 fb17b99fc99c75e4) and checked once, 25 of 40 faults carry a mark. The marks cover 14 percent of the whole surface.
 - **The winding model alone.** On its second reading 96.9 percent of the surface lies on its sheet and 3.1 percent on another one. The count shows how little that proves: its own marks lie at 24 of the 161 clear faults, a place picked blindly has one in 6% of the cases. Where the model takes two pressed sheets for one, it cannot see that a layer changes between them.
 - **Holder or papyrus.** Papyrus has fibres, the holder has none. Every piece was read in patches of 0.2 mm, every 0.4 mm, and a patch counts as holder when the bright half of its grey values is even, or when it lies on the ragged outer face where the published scan ends. All 369 pieces with such patches were checked one by one on enlarged pictures. 37 of them were papyrus or mineral and stayed as they were. Three of the 161 faults went out with the holder, `cut_out_since` in the list says which.
