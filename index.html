@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PHYLLO, flat blocks of papyrus opened sheet by sheet</title>
-<meta name="description" content="PHYLLO: an experiment on flat blocks of Herculaneum papyrus, from scans published in December 2026. Every layer numbered and laid flat by computer, with ink. A first pass with many errors in it.">
+<meta name="description" content="PHYLLO: an experiment on flat blocks of Herculaneum papyrus, from scans published in December 2026. Every layer numbered and laid flat by computer, with ink. There are many errors in it.">
 <meta property="og:title" content="PHYLLO: flat blocks of papyrus, opened sheet by sheet">
-<meta property="og:description" content="An experiment on flat blocks of papyrus, from scans published in December 2026. Every layer numbered and laid flat by computer, with ink. A first pass with many errors in it. Flip through the layers, zoom in, click for scan coordinates.">
+<meta property="og:description" content="An experiment on flat blocks of papyrus, from scans published in December 2026. Every layer numbered and laid flat by computer, with ink. There are many errors in it. Flip through the layers, zoom in, click for scan coordinates.">
 <meta property="og:image" content="https://andreashad04.github.io/herculaneum-stacks/cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -18,7 +18,7 @@
 <body>
 <header>
   <h1 id="name"></h1>
-  <p id="sub">a first pass with many errors</p>
+  <p id="sub">layers with many errors in them</p>
   <nav id="samples" aria-label="Samples"></nav>
   <form id="tools" autocomplete="off">
     <label title="How strongly the ink map is laid over the papyrus">Ink <input id="ink" type="range" min="0" max="100" value="85"></label>
@@ -45,7 +45,7 @@
     <h2>Using it</h2>
     <p>Scroll or pinch to zoom, drag to move. Zoomed in, the papyrus comes at the full resolution of the scan, one pixel for every voxel, read exactly on the mesh. Follow the fibres: where they all break off along a line, the layer has jumped to another sheet. The switch at the top paints the doubt marks, orange where the public winding model puts the layer on another sheet, grey where it cannot tell, violet where a test of the scan alone sees the layer cross a gap or run through air. A place without a mark can be wrong too. Click anywhere for the place in the scan and a link to that exact view. Type a layer number or a scan coordinate (z y x) to jump there.</p>
     <h2>How far to trust it</h2>
-    <p id="trust">This is a first pass and there are many errors in it. 28 random places of 5 x 2.5 mm were checked line by line on enlarged pictures, twice, and the two passes didn't see each other's marks. 161 clear faults were found, there are probably about 175 or more. Of the 161, 65 are jumps onto the next sheet, 46 are stretches without papyrus, and 50 times the number changes along one sheet. 106 of the 161 carry a doubt mark, 55 do not. A place picked blindly on a line has a mark as near in 22% of the cases. Papyrus is missing where layers are torn or pressed into one. Look at the spot in the scan before you build on it, also where there is no mark.</p>
+    <p id="trust">There are many errors in it. 28 random places of 5 x 2.5 mm were checked line by line on enlarged pictures, twice, and the two passes didn't see each other's marks. 161 clear faults were found, there are probably about 175 or more. Of the 161, 65 are jumps onto the next sheet, 46 are stretches without papyrus, and 50 times the number changes along one sheet. 106 of the 161 carry a doubt mark, 55 do not. A place picked blindly on a line has a mark as near in 22% of the cases. Papyrus is missing where layers are torn or pressed into one. Look at the spot in the scan before you build on it, also where there is no mark.</p>
     <p id="links"><a href="https://github.com/AndreasHad04/herculaneum-stacks">Meshes, ink maps, method and numbers on GitHub</a><br><a href="compare/">The sheets of Forrest and Qual over mine on the same planes, and a list of my faults</a></p>
     <p class="small">Scans: Vesuvius Challenge and EduceLab, CC BY-NC 4.0. Winding model v3: Vesuvius Challenge team. Zoom: OpenSeadragon.</p>
   </div>

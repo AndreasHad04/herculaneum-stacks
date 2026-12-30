@@ -252,7 +252,7 @@
   $('about-open').onclick = () => { $('about').hidden = false }
   $('about-close').onclick = () => { $('about').hidden = true }
   $('about').onclick = e => { if (e.target === $('about')) $('about').hidden = true }
-  $('sub').textContent = `a first pass with many errors, ${turns.length} layers`
+  $('sub').textContent = `${turns.length} layers with many errors in them`
 
   const h = new URLSearchParams(location.hash.slice(1))
   if (h.has('ink') || S.ink !== undefined) { $('ink').value = h.has('ink') ? h.get('ink') : S.ink; layers() }   // a block without letters opens as bare papyrus
