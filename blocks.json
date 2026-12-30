@@ -11,6 +11,12 @@
    "vc3d": {
     "bytes": 488213017,
     "sha256": "ed40adef20dad57593aadf5b5cb436f05de254a9d418a0790a14075747af53e1"
+   },
+   "new_scan": {
+    "url": "https://github.com/AndreasHad04/herculaneum-stacks/releases/download/v1.3/PHerc1585p_2.396um_meshes.zip",
+    "volume": "20261230010755",
+    "bytes": 223556783,
+    "sha256": "542655766e14c47f7464e7b6b5764974a4de95dac540e5d75e72b4b459f7e413"
    }
   },
   "PHerc1592p": {
@@ -23,6 +29,12 @@
    "vc3d": {
     "bytes": 730908061,
     "sha256": "21c87c1e7bb4b9840710a959c8ff1222a2906db8967db4fe3554de63e974aa45"
+   },
+   "new_scan": {
+    "url": "https://github.com/AndreasHad04/herculaneum-stacks/releases/download/v1.3/PHerc1592p_2.396um_meshes.zip",
+    "volume": "20261230102712",
+    "bytes": 304982607,
+    "sha256": "d85aba84f62aa78f38384f886c6e47091d2809ee289b90a79cd22c7fb0d0e3cf"
    }
   },
   "PHerc0525": {
@@ -35,6 +47,12 @@
    "vc3d": {
     "bytes": 471623796,
     "sha256": "d60af7aeb947a936a56a62b3f374b9ada542323f546b0a8cf896ba07c7a8e5af"
+   },
+   "new_scan": {
+    "url": "https://github.com/AndreasHad04/herculaneum-stacks/releases/download/v1.3/PHerc0525_2.396um_meshes.zip",
+    "volume": "20261230013028",
+    "bytes": 199115771,
+    "sha256": "8afd890f9d0bb69abdda550767fc3177200e94b48440c29adfcb50055f9f03f1"
    }
   },
   "cass94snumero_upper": {
@@ -71,6 +89,12 @@
    "vc3d": {
     "bytes": 86202910,
     "sha256": "dd0283882b801e7b15393527ea9d2a05349a4bc22799ac17b0e35390026e9178"
+   },
+   "new_scan": {
+    "url": "https://github.com/AndreasHad04/herculaneum-stacks/releases/download/v1.3/PHerc1756p_2.396um_meshes.zip",
+    "volume": "20261229130902",
+    "bytes": 36266678,
+    "sha256": "f0b8604ba2635c22a6b143e9092c3dec4872559bba6d108ffa82321aeaeb13ea"
    }
   },
   "PHerc1482p": {
@@ -83,6 +107,12 @@
    "vc3d": {
     "bytes": 228005058,
     "sha256": "c9d8ddf5cb4ffa433d5cff82b0e29df6f1ab24405a4a7a30cd51cd9115fc6152"
+   },
+   "new_scan": {
+    "url": "https://github.com/AndreasHad04/herculaneum-stacks/releases/download/v1.3/PHerc1482p_1.706um_meshes.zip",
+    "volume": "20261229170203",
+    "bytes": 46699194,
+    "sha256": "2c53ae54802a9fc4677c0dace62ad6f25e5f8beeab9c341304491cf0327d17b4"
    }
   },
   "PHerc0608p": {
@@ -95,6 +125,12 @@
    "vc3d": {
     "bytes": 261025477,
     "sha256": "e6df1e8453d5145294ffc7e0cb9274ba2b16e375cbe6cf4b6f471f77e142ba57"
+   },
+   "new_scan": {
+    "url": "https://github.com/AndreasHad04/herculaneum-stacks/releases/download/v1.3/PHerc0608p_2.396um_meshes.zip",
+    "volume": "20261230001235",
+    "bytes": 105118178,
+    "sha256": "2b53b73ff75fcc1beec59d0d49326153bff474f0f9d15203d7b06530fb13736e"
    }
   }
  }

@@ -1,6 +1,6 @@
 # PHYLLO
 
-An experiment in opening seven flat blocks of papyrus sheet by sheet on the computer, version 1.2. There are many errors in it.
+An experiment in opening seven flat blocks of papyrus sheet by sheet on the computer, version 1.3. There are many errors in it.
 
 ![Three places in the scan, left as they are, right with the layers as thin dots and the clear faults circled](figures/cross_sections.jpg)
 
@@ -10,6 +10,7 @@ An experiment in opening seven flat blocks of papyrus sheet by sheet on the comp
 
 - To look for letters: layers 15, 25, 31 and 40 of [PHerc. 525](https://andreashad04.github.io/herculaneum-stacks/?s=PHerc0525) and layers 65 to 88 of [PHerc. 1585p](https://andreashad04.github.io/herculaneum-stacks/?s=PHerc1585p).
 - For sheet labels to train on: [PHerc. 1592p](https://andreashad04.github.io/herculaneum-stacks/?s=PHerc1592p) and [PHerc. 608p](https://andreashad04.github.io/herculaneum-stacks/?s=PHerc0608p) had the fewest clear faults, 15 and 16 in four places. Leave out what the masks mark.
+- In the finer scans of 30 December: `python get.py PHerc1585p --new-scan` fetches the layers of a block as meshes in its new scan, for six blocks, see [In the new scans](#in-the-new-scans).
 - To test your own unrolling of a flat block: `compare/compare.py` counts on 24 planes of the scan how much of the papyrus your surfaces reach, and `count/faults.csv` has every clear fault with its place.
 
 **What to know before you use it**
@@ -61,6 +62,27 @@ The code follows under MIT in January.
 
 *Four layers of PHerc. 525 with marks up to about 7 mm tall.*
 
+## In the new scans
+
+On 30 December 2026 the Vesuvius Challenge published finer scans of six of these blocks. The layers now lie in those scans too, with the same shapes, numbers and faults as before. Five of the new scans hold 97 percent or more of the area of the layers. The one of PHerc. 1482p holds only a part of the block, 41 percent of that area, and outside of it the meshes are -1.
+
+| block | new scan | voxel | left over | places | off in depth |
+|---|---|---|---|---|---|
+| PHerc. 1585p | 20261230010755 | 2.396 µm | 3.4 µm | 21 | 4 µm |
+| PHerc. 1592p | 20261230102712 | 2.396 µm | 4.3 µm | 21 | 8 µm |
+| PHerc. 525 | 20261230013028 | 2.396 µm | 4.6 µm | 26 | 4 µm |
+| PHerc. 1756p | 20261229130902 | 2.396 µm | 2.0 µm | 25 | 4 µm |
+| PHerc. 1482p | 20261229170203 | 1.706 µm | 4.0 µm | 11 | 4 µm |
+| PHerc. 608p | 20261230001235 | 2.396 µm | 2.5 µm | 20 | 4 µm |
+
+*Left over: one matrix leads from the old scan to the new one, and this is the median distance it leaves at cubes of 0.46 mm that were looked for in the new scan. Off in depth: at places of 3 x 3 mm on layers all through the block both scans were cut out along the same nodes and laid over each other, and this is the most that the papyrus of the new scan lies higher or lower.*
+
+- **Meshes.** `python get.py PHerc1585p --new-scan`, a node at the same place of the papyrus as in `SAMPLE/layers/`, in full resolution voxels of the new scan. In VC3D the folder `layers` comes in with File, Stores, Import from Folder.
+- **Your own points.** [transforms/](transforms/) has a small file for each block with the matrix from the old scan to the new one and back. A click on the [page](https://andreashad04.github.io/herculaneum-stacks/) shows a place in both scans.
+- **PHerc. 608p and PHerc. 1482p.** The ink models show no letters there in the new scans either. Reader V3 and KALAMOS S read all 80 layers of PHerc. 608p and five of PHerc. 1482p, and what they mark are patches and bands along the fibres.
+
+Ink maps of the new scans are not in this version.
+
 ## Where it fails
 
 - **Jumps.** 65 of the 161 clear faults. A layer steps onto the next sheet and goes on as if nothing had happened. It happens most where sheets are pressed together or torn and there is no gap to hold on to. 47 of these 65 carry a doubt mark.
@@ -104,13 +126,14 @@ Joining the numbers across a tear. Where a sheet ends and goes on behind the tea
 
 - **Browser.** On the [page](https://andreashad04.github.io/herculaneum-stacks/) all layers of a block lie side by side, the same spot at the same place in every panel, and the arrow keys flip through them. A click gives the place in the scan with a link to that exact view.
 - **One block.** `python get.py` lists the blocks with their size, `python get.py PHerc1756p` fetches one, checks it and unpacks it here. It needs nothing but Python. Every folder in `SAMPLE/layers/` is a plain tifxyz in full resolution voxels of the public volume.
+- **The new scans.** `python get.py SAMPLE --new-scan` fetches the meshes for the finer scan, see [above](#in-the-new-scans).
 - **VC3D.** `python get.py SAMPLE --vc3d`, then open `SAMPLE.vcproj`. Every layer is there by its number, on the public scan. Tested with the VC3D build of 24 November.
 - **Training.** The masks in `SAMPLE/winding/` say where the winding model or the scan test doubts a layer. They miss most of the wrong numbers, and some of them lie on good papyrus.
 - **Your own trace.** `python locate.py PHerc1756p my_segment` lists the layers a segment lies on. `python compare/compare.py PHerc1756p mine=path/to/my_sheets` counts on planes of the scan how much of the papyrus a set of surfaces reaches.
 
 ## Files
 
-The repository holds the tables and the scripts. The sheets lie in the [release](https://github.com/AndreasHad04/herculaneum-stacks/releases/latest), one archive a block.
+The repository holds the tables and the scripts. The sheets with ink, masks and pictures lie in [release 1.2](https://github.com/AndreasHad04/herculaneum-stacks/releases/tag/v1.2), the meshes for the new scans in [release 1.3](https://github.com/AndreasHad04/herculaneum-stacks/releases/tag/v1.3), one archive a block.
 
 | path | content |
 |---|---|
@@ -119,11 +142,17 @@ The repository holds the tables and the scripts. The sheets lie in the [release]
 | `SAMPLE/winding/`, `SAMPLE/winding.json` | the doubt marks, a pixel for every second node of the mesh. 255 is on another sheet by the winding model, 200 is doubted by the scan test, 120 could not be judged by the model. The same as shares for every layer |
 | `SAMPLE/pictures/`, `SAMPLE/ink/` | every piece as a picture, papyrus with the ink over it, and the ink alone, 32.6 um a pixel. Scraps under 2 mm2 are too small for the ink model, their ink picture is empty |
 | `SAMPLE/layers.csv`, `SAMPLE/facts.json` | area, height and side of every layer, and the numbers of this page |
-| `SAMPLE_vc3d.zip` (release) | the same layers as a VC3D project, one file to open |
+| `SAMPLE_vc3d.zip` (release 1.2) | the same layers as a VC3D project, one file to open |
+| `SAMPLE_2.396um_meshes.zip`, `PHerc1482p_1.706um_meshes.zip` (release 1.3) | `layers/` and `second_layers/` as tifxyz in the new scan, rounded to 1/16 voxel, and `transform.json` |
+| `transforms/` | the matrices between the old and the new scans, one file a block |
 | `blocks.json` | size and sha256 of every archive |
 | `SAMPLE/from_v11.csv` | the new number of every layer of version 1.1, for the blocks that were in it |
 | `count/` | the count of faults: how it was done, the places, the marks of both passes, and the lists of the clear faults with coordinates |
 | `compare/`, `locate.py` | the two scripts above and the planes of the scan they need |
+
+## New since version 1.2
+
+The layers of six blocks as meshes in the finer scans of 30 December, the matrices, and a page that shows the papyrus in its browns and every place in both scans. Shapes, numbers, masks and ink maps are those of version 1.2.
 
 ## New since version 1.1
 
