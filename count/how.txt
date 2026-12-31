@@ -1,6 +1,6 @@
 HOW THE FAULTS WERE COUNTED
 
-Places. 28 places by lot, four in every block, two in either part of cass94snumero. A mesh is drawn with the chance of its number of nodes, a node of it with equal chance, and an angle with equal chance. The cut through the scan stands on the layer at that node and runs along that angle, 5 mm wide and 2.5 mm high. The seed 2313766402 was written down before the draw and no place was drawn again. places.json has the node, the point in the scan and the angle.
+Places. 28 places at random, four in every block, two in either part of cass94snumero. A mesh is drawn with the chance of its number of nodes, a node of it with equal chance, and an angle with equal chance. The cut through the scan stands on the layer at that node and runs along that angle, 5 mm wide and 2.5 mm high. The seed 2313766402 was written down before the draw and no place was drawn again. places.json has the node, the point in the scan and the angle.
 
 What counts, decided before the draw.
   jump    a layer goes from one sheet over to another one while it is not broken

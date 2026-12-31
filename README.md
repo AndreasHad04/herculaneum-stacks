@@ -1,6 +1,6 @@
 # PHYLLO
 
-An experiment in opening seven flat blocks of papyrus sheet by sheet on the computer, version 1.3. There are many errors in it.
+An experiment in opening seven flat blocks of papyrus sheet by sheet in their scans, version 1.3. There are many errors in it.
 
 ![Three places in the scan, left as they are, right with the layers as thin dots and the clear faults circled](figures/cross_sections.jpg)
 
@@ -25,7 +25,7 @@ An experiment in opening seven flat blocks of papyrus sheet by sheet on the comp
 
 ## Why
 
-In December 2026 the Vesuvius Challenge published the scans of seven pieces of carbonised papyrus that look like flat blocks, about a centimetre thick. I wanted to know how far a computer gets when it numbers all sheets of such a block at once, with nobody tracing a surface or setting a seed, and where that breaks. (Phyllo is Greek for a leaf.)
+In December 2026 the Vesuvius Challenge published the scans of seven pieces of carbonised papyrus that look like flat blocks, about a centimetre thick. I wanted to know what happens when all sheets of such a block are numbered at once, and where that breaks. (Phyllo is Greek for a leaf.)
 
 ## What I tried
 
